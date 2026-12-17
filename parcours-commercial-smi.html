@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guide d'entretien commercial Shop My Influence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#7B59F5;--carotte:#FF7131;--noir:#0D142C;--lila:#CFC2F7;--beige:#FCD8BE;
+  --violet:#B81CCB;--bleu:#4FC1E9;--jaune:#FFCE53;--vert:#3DDC97;
+  --glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);--line:rgba(255,255,255,.12);
+  --txt:#F4F1FF;--muted:#B9B3D6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',system-ui,sans-serif;background:var(--noir);color:var(--txt);min-height:100vh;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;
+  background:radial-gradient(40% 35% at 15% 20%,rgba(123,89,245,.55),transparent 70%),
+  radial-gradient(35% 30% at 85% 15%,rgba(184,28,203,.4),transparent 70%),
+  radial-gradient(40% 35% at 80% 85%,rgba(255,113,49,.35),transparent 70%),
+  radial-gradient(30% 30% at 10% 90%,rgba(79,193,233,.25),transparent 70%);filter:blur(20px)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.08;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* En-tête */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(13,20,44,.72);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:16px;padding:12px 0}
+.logo{height:30px;cursor:pointer}
+.htitle{font-weight:800;font-size:15px;letter-spacing:.02em;color:var(--lila);display:none}
+@media(min-width:760px){.htitle{display:block}}
+.prog{flex:1;display:flex;align-items:center;gap:10px;min-width:120px}
+.pbar{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.pfill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--violet),var(--carotte));transition:width .6s ease}
+.ppct{font-weight:800;font-size:14px;min-width:42px;text-align:right}
+.hbtn{padding:9px 14px;border-radius:12px;background:var(--glass2);border:1px solid var(--line);font-weight:700;font-size:14px;white-space:nowrap;transition:.2s}
+.hbtn:hover{background:rgba(255,255,255,.18)}
+.hbtn.hot{background:var(--carotte);border-color:var(--carotte);color:#fff}
+
+/* Accueil */
+.hero{padding:56px 0 28px;text-align:center}
+.kicker{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(123,89,245,.25);border:1px solid rgba(123,89,245,.5);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--lila)}
+.hero h1{font-size:clamp(30px,5.5vw,54px);font-weight:800;line-height:1.05;margin:18px 0 14px;letter-spacing:-.01em}
+.hero h1 span{background:linear-gradient(90deg,var(--lila),var(--carotte));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:0 auto;color:var(--muted);font-size:17px}
+.map{position:relative;margin:36px auto 30px;max-width:760px}
+.node{position:relative;display:flex;align-items:center;gap:18px;padding:18px 20px;margin:0 0 14px;border-radius:20px;background:var(--glass);border:1px solid var(--line);transition:.25s;text-align:left;width:100%}
+.node:not(.locked):hover{transform:translateY(-2px);background:var(--glass2);border-color:rgba(207,194,247,.4)}
+.node .num{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--indigo),var(--violet));box-shadow:0 8px 24px rgba(123,89,245,.35)}
+.node.done .num{background:linear-gradient(135deg,var(--carotte),var(--jaune));box-shadow:0 8px 24px rgba(255,113,49,.35)}
+.node.locked{opacity:.5;cursor:not-allowed}
+.node.locked .num{background:rgba(255,255,255,.08);box-shadow:none}
+.node h3{font-size:19px;font-weight:800}
+.node small{display:block;color:var(--muted);font-size:14px}
+.node .state{margin-left:auto;flex:none;font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08)}
+.node.done .state{background:rgba(255,206,83,.18);color:var(--jaune)}
+.node.current .state{background:rgba(123,89,245,.3);color:var(--lila)}
+.mini{height:5px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden;max-width:260px}
+.mini i{display:block;height:100%;background:var(--lila);width:0;transition:width .5s}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:10px 0 50px}
+.bdg{width:118px;padding:14px 8px;border-radius:18px;text-align:center;background:var(--glass);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--muted)}
+.bdg b{display:block;font-size:34px;filter:grayscale(1);opacity:.35;margin-bottom:4px}
+.bdg.on{color:var(--txt);border-color:rgba(255,206,83,.5);background:rgba(255,206,83,.08)}
+.bdg.on b{filter:none;opacity:1}
+.sect{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lila);text-align:center;margin-top:6px}
+
+/* Niveau */
+.lvhead{padding:34px 0 16px}
+.back{font-weight:700;color:var(--lila);font-size:15px;margin-bottom:14px}
+.lvhead h2{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.1}
+.lvhead p{color:var(--muted);max-width:720px;margin-top:8px}
+.switch{display:inline-flex;margin-top:18px;padding:4px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.switch button{padding:9px 14px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted)}
+.switch button.on{background:var(--indigo);color:#fff}
+.switchlab{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:18px}
+.cards{padding:8px 0 60px}
+.card{border-radius:22px;background:var(--glass);border:1px solid var(--line);margin-bottom:16px;overflow:hidden;transition:border-color .3s}
+.card.valid{border-color:rgba(61,220,151,.45)}
+.chead{display:flex;align-items:flex-start;gap:14px;padding:20px 22px;width:100%;text-align:left}
+.tag{flex:none;font-weight:800;font-size:13px;padding:6px 10px;border-radius:10px;background:rgba(123,89,245,.3);color:var(--lila)}
+.card.valid .tag{background:rgba(61,220,151,.2);color:var(--vert)}
+.chead h3{font-size:18px;font-weight:800;line-height:1.3}
+.chead small{display:block;color:var(--muted);font-weight:500;font-size:14px;margin-top:4px}
+.chev{margin-left:auto;flex:none;font-size:18px;transition:transform .3s;color:var(--muted)}
+.card.open .chev{transform:rotate(180deg)}
+.cst{flex:none;font-size:12px;font-weight:800;padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted);white-space:nowrap}
+.card.valid .cst{background:rgba(61,220,151,.18);color:var(--vert)}
+.cbody{display:none;padding:0 22px 22px}
+.card.open .cbody{display:block}
+.ctabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.ctabs button{padding:8px 13px;border-radius:10px;font-weight:700;font-size:13px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted)}
+.ctabs button.on{background:rgba(255,113,49,.2);border-color:rgba(255,113,49,.6);color:#fff}
+.hint{font-size:14px;color:var(--muted);margin-bottom:10px}
+.intro{padding:14px 16px;border-radius:14px;background:rgba(79,193,233,.1);border:1px solid rgba(79,193,233,.3);margin-bottom:14px;font-size:15px}
+.ans{border-radius:14px;margin-bottom:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);overflow:hidden}
+.ans>button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 16px;font-weight:700;font-size:15px}
+.ans>button::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--lila)}
+.ans.seen>button::before{background:var(--lila)}
+.ans>button em{font-style:normal;font-weight:600;color:var(--muted);font-size:13px;margin-right:2px}
+.reply{display:none;padding:2px 16px 16px 36px;font-size:15px}
+.ans.open .reply{display:block;animation:fade .35s ease}
+.reply p{margin-bottom:8px}
+.reply .say{padding:12px 14px;border-left:3px solid var(--carotte);background:rgba(255,113,49,.08);border-radius:0 12px 12px 0;margin:6px 0 10px}
+.reply ul{margin:6px 0 8px 18px}.reply li{margin-bottom:4px}
+.note{font-size:14px;color:var(--muted)}
+.note b{color:var(--jaune)}
+.tip{padding:12px 14px;border-radius:12px;background:rgba(255,206,83,.08);border:1px solid rgba(255,206,83,.3);font-size:14px;margin-top:12px}
+.tip b{color:var(--jaune)}
+.inter{padding:16px;border-radius:14px;background:rgba(255,113,49,.08);border:1px solid rgba(255,113,49,.35);font-size:15px}
+.inter .say{padding:12px 14px;border-left:3px solid var(--carotte);background:rgba(255,113,49,.08);border-radius:0 12px 12px 0;margin:8px 0}
+.inter ul{margin:6px 0 4px 18px}
+.choose{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--carotte);color:#fff;font-weight:800;font-size:14px}
+.check{margin-top:16px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(123,89,245,.22),rgba(184,28,203,.15));border:1px solid rgba(123,89,245,.45)}
+.check.lock{background:rgba(255,255,255,.04);border:1px dashed var(--line);color:var(--muted);font-size:14px;text-align:center}
+.check h4{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--lila);margin-bottom:6px}
+.check .qq{font-weight:700;font-size:16px;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;border-radius:12px;background:rgba(13,20,44,.5);border:1px solid var(--line);font-size:15px;font-weight:600;transition:.2s}
+.opt:hover:not([disabled]){border-color:var(--lila)}
+.opt.ok{border-color:var(--vert);background:rgba(61,220,151,.15)}
+.opt.ko{border-color:#ff5d7a;background:rgba(255,93,122,.12)}
+.fb{margin-top:8px;font-size:14px;padding:10px 12px;border-radius:10px}
+.fb.ok{background:rgba(61,220,151,.12);color:#c8f7e2}
+.fb.ko{background:rgba(255,93,122,.1);color:#ffd0d9}
+.retry{margin-top:8px;font-weight:800;color:var(--lila);font-size:14px}
+.lvfoot{text-align:center;padding:10px 0 70px}
+.big{padding:14px 22px;border-radius:14px;background:linear-gradient(90deg,var(--indigo),var(--violet));font-weight:800;font-size:16px;color:#fff}
+.big[disabled]{opacity:.4;cursor:not-allowed}
+
+/* Panneaux */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(5,8,20,.7);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:30px 14px;overflow-y:auto}
+.overlay.show{display:flex}
+.panel{width:100%;max-width:900px;border-radius:24px;background:#141B38;border:1px solid var(--line);padding:24px;position:relative}
+.panel h2{font-size:26px;font-weight:800;margin-bottom:6px}
+.close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:12px;background:var(--glass2);font-size:18px}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px}
+.ptabs button{padding:9px 14px;border-radius:10px;font-weight:700;font-size:14px;background:var(--glass);border:1px solid var(--line);color:var(--muted)}
+.ptabs button.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 14px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--lila);font-weight:800}
+tr.tot td{font-weight:800;color:var(--jaune)}
+.tscroll{overflow-x:auto}
+.src{font-size:13px;color:var(--muted)}
+.rule{display:flex;gap:12px;padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);margin-bottom:8px;font-size:15px}
+.rule b{flex:none;font-size:20px}
+.calc{padding:18px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.calc label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.calc input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(13,20,44,.7);color:var(--txt);font-family:inherit;font-size:16px;font-weight:700}
+.calcres{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:16px}
+.calcres div{padding:14px;border-radius:14px;background:rgba(123,89,245,.15);border:1px solid rgba(123,89,245,.35)}
+.calcres span{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.calcres strong{font-size:24px;font-weight:800}
+.calcwarn{margin-top:12px;font-size:14px;color:var(--jaune);font-weight:700}
+.search{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(13,20,44,.7);color:var(--txt);font-family:inherit;font-size:17px;margin:10px 0 16px}
+.res{padding:14px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--line);margin-bottom:10px}
+.res h4{font-size:16px;font-weight:800;margin-bottom:4px}
+.res .lab{font-size:12px;font-weight:800;color:var(--lila);text-transform:uppercase;letter-spacing:.08em}
+.res .a{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.res .a b{display:block;margin-bottom:4px;color:var(--carotte)}
+mark{background:rgba(255,206,83,.35);color:#fff;border-radius:3px;padding:0 2px}
+
+/* Badge débloqué */
+.win{max-width:440px;text-align:center;padding:36px 26px;margin-top:8vh}
+.win .ico{font-size:76px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.win h2{margin-top:8px}
+.win p{color:var(--muted);margin:8px 0 20px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.6}}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.final{margin:0 auto 40px;max-width:760px;padding:26px;border-radius:22px;text-align:center;background:linear-gradient(135deg,rgba(255,113,49,.2),rgba(184,28,203,.2));border:1px solid rgba(255,206,83,.4)}
+.final h3{font-size:24px;font-weight:800}
+.final p{color:var(--muted);margin:6px 0 14px}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:0 0 30px}
+.foot button{color:var(--lila);font-weight:700;text-decoration:underline}
+.hidden{display:none!important}
+
+/* Guide d'entretien */
+.layout{display:grid;grid-template-columns:280px 1fr;gap:26px;padding:26px 0 70px;align-items:start}
+@media(max-width:880px){.layout{grid-template-columns:1fr}.side{position:static!important;max-height:none!important}}
+.side{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow-y:auto;padding:16px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
+.side h4{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--lila);margin:14px 0 6px}
+.side h4:first-of-type{margin-top:4px}
+.qi{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;padding:7px 9px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.3}
+.qi:hover{background:rgba(255,255,255,.07);color:var(--txt)}
+.qi.on{background:rgba(123,89,245,.3);color:#fff}
+.qi b{flex:none;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.08);min-width:44px;text-align:center}
+.qi.done b{background:rgba(61,220,151,.22);color:var(--vert)}
+.sidebtn{display:block;width:100%;margin-top:14px;padding:10px;border-radius:12px;background:rgba(255,113,49,.18);border:1px solid rgba(255,113,49,.5);font-weight:800;font-size:14px}
+.phase{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--lila)}
+.qcard{border-radius:24px;background:var(--glass);border:1px solid var(--line);padding:26px}
+.qcard h2{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2;margin:8px 0 6px}
+.qcard .obj{color:var(--muted);margin-bottom:18px}
+.ans.sel{border-color:rgba(255,113,49,.7);background:rgba(255,113,49,.07)}
+.ans.sel>button::before{background:var(--carotte);border-color:var(--carotte)}
+.notes{width:100%;min-height:70px;margin-top:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(13,20,44,.6);color:var(--txt);font-family:inherit;font-size:15px;resize:vertical}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.ghost{padding:13px 18px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font-weight:800;font-size:15px}
+.pill{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,113,49,.25);color:#FFB38F;vertical-align:middle}
+.sum{width:100%;border-collapse:collapse;font-size:14px}
+.sum td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.sum td:first-child{width:38%;color:var(--muted);font-weight:700}
+.empty{color:var(--muted);font-style:italic}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <img class="logo" src="https://i.imgur.com/5Ao7FgV.png" alt="Shop My Influence" onclick="go(0)" onerror="this.outerHTML='<strong style=\'font-weight:800;cursor:pointer\' onclick=\'go(0)\'>Shop My Influence</strong>'">
+    <div class="htitle">Guide d'entretien commercial</div>
+    <div class="prog"><div class="pbar"><div class="pfill" id="pfill"></div></div><div class="ppct" id="ppct">0/17</div></div>
+    <button class="hbtn" onclick="openCall()">🔍 Rechercher</button>
+    <button class="hbtn" onclick="openTools()">Boîte à outils</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div class="overlay" id="tools"><div class="panel">
+  <button class="close" onclick="closeOv('tools')">✕</button>
+  <h2>Boîte à outils</h2>
+  <p class="src">Toujours accessible, avant, pendant et après vos rendez-vous.</p>
+  <div class="ptabs" id="ttabs"></div>
+  <div id="tbody"></div>
+</div></div>
+
+<div class="overlay" id="call"><div class="panel">
+  <button class="close" onclick="closeOv('call')">✕</button>
+  <h2>Rechercher une réponse</h2>
+  <p class="src">Tapez ce que dit le prospect : « trop cher », « réseau d'affiliation », « déjà mes créateurs »…</p>
+  <input class="search" id="q" placeholder="Rechercher une réponse…" oninput="doSearch()">
+  <div id="results"></div>
+</div></div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* =========================================================
+   CONTENU DU PARCOURS
+   ========================================================= */
+const LEVELS = [
+{
+  id:"l1", n:1, title:"Ouvrir", badge:"L'Ouvreur", ico:"👋",
+  sub:"Comprendre qui est en face, et vérifier que le modèle peut fonctionner.",
+  cards:[
+  {
+    id:"q1", tag:"Q1", q:"Connaissez-vous Shop My Influence ? Comment avez-vous entendu parler de nous ?",
+    obj:"Briser la glace, corriger une idée fausse, et récupérer la source du contact.",
+    answers:[
+      {l:"Oui, je connais bien", r:`<div class="say">« Qu'est-ce que vous en avez retenu ? »</div><p>Corrigez une éventuelle idée fausse (« c'est une agence », « c'est réservé aux grandes marques »), puis passez à la Q1 bis.</p>`},
+      {l:"De nom, ou pas du tout", r:`<p>Présentation en 30 secondes :</p><div class="say">« Shop My Influence est le spécialiste français de l'influence à la performance depuis 2021. Plus de 500 marques nous font déjà confiance. Nous mettons votre marque en relation avec un réseau de 5 000 créateurs sélectionnés, et vous ne les rémunérez qu'aux résultats : ventes, clics, téléchargements. Vous pouvez tout piloter vous-même depuis notre plateforme, ou confier la gestion à notre équipe. Avant d'aller plus loin, j'aimerais comprendre vos enjeux. »</div>`}
+    ],
+    tip:`<b>Dans tous les cas :</b> notez la source dans HubSpot (salon, LinkedIn, recommandation, recherche Google). Cette donnée sert directement au marketing.`
+  },
+  {
+    id:"q1b", tag:"Q1 bis", q:"Êtes-vous déjà présents en France ?",
+    obj:"L'aiguillage de l'entretien : marque française, ou marque étrangère qui veut s'implanter.",
+    aiguillage:true,
+    answers:[
+      {l:"Oui, nous vendons déjà en France", r:`<p>Parcours standard. Passez à la Q2.</p>`, set:"fr"},
+      {l:"Non, nous voulons nous implanter en France", r:`<p>Basculez sur le parcours « Marque étrangère », appuyé sur le <b>deck Inter</b>.</p><div class="say">« S'implanter en France, ce n'est pas seulement traduire son site. Depuis la loi de juin 2023, l'influence y est strictement encadrée. Il faut trouver des créateurs français fiables, les convaincre de parler d'une marque qu'ils ne connaissent pas, et respecter des codes culturels propres. Nous vous apportons trois choses : une plateforme en anglais, des outils déjà adaptés au marché français, et un interlocuteur dédié qui parle votre langue. »</div><p>Ensuite, Q2 et Q3 comme d'habitude.</p>`, set:"inter"}
+    ],
+    tip:`<b>Le choix du parcours</b> modifie l'affichage des cartes suivantes : sur les questions qui ont une variante, la réponse adaptée aux marques étrangères s'affiche en haut de la carte.`
+  },
+  {
+    id:"q2", tag:"Q2", q:"Quels sont vos objectifs commerciaux pour les 6 prochains mois ?",
+    obj:"Ventes, recrutement de nouveaux clients, lancement, notoriété : l'objectif oriente toute la suite.",
+    answers:[
+      {l:"Des ventes, du chiffre d'affaires", r:`<p>C'est la cible prioritaire.</p><div class="say">« C'est exactement notre modèle. Vous ne payez qu'une vente réellement réalisée, et vous suivez chaque euro par créateur et par produit sur votre tableau de bord. »</div>`},
+      {l:"Recruter de nouveaux clients", r:`<div class="say">« Les créateurs vous ouvrent des communautés que vos campagnes publicitaires ne touchent pas. Avec des codes promo dédiés à chaque créateur, vous voyez précisément qui vous amène de nouveaux clients. »</div>`},
+      {l:"Lancer un produit", r:`<div class="say">« Pour un lancement, le créateur doit d'abord tester le produit pour pouvoir le recommander sincèrement. On combine alors l'envoi de produits et des commissions sur les ventes, avec une mise en avant de votre marque auprès de notre réseau au moment du lancement. »</div>`},
+      {l:"Uniquement de la notoriété", r:`<p class="note"><b>Point de vigilance.</b></p><div class="say">« La notoriété coûte cher quand on ne la mesure pas. Nous la mesurons à deux niveaux : la visibilité (portée, valeur média) et les ventes qu'elle génère. Vous savez ainsi ce que chaque euro vous rapporte. »</div><p>Orientez vers une campagne hybride accompagnée.</p>`},
+      {l:"Pas d'objectif défini", r:`<div class="say">« Qu'est-ce qui ferait de l'année 2027 une bonne année pour votre marque ? »</div><p>Reformulez ensuite la réponse en objectif.</p>`}
+    ]
+  },
+  {
+    id:"q3", tag:"Q3", q:"Vendez-vous en ligne sur votre propre site ? Quel est votre panier moyen ?",
+    obj:"Critère éliminatoire : sans site marchand ni suivi des ventes, le modèle ne fonctionne pas.",
+    answers:[
+      {l:"Oui, panier supérieur à 60 €", r:`<p>Prospect qualifié.</p><div class="say">« Le suivi des ventes se met en place en quelques étapes, par une balise sur votre page de confirmation de commande ou par des codes promo. »</div>`},
+      {l:"Oui, mais panier inférieur à 30 €", r:`<div class="say">« Sur un petit panier, la commission seule motive moins les créateurs. On peut ajouter une rémunération au clic ou un envoi de produits pour rendre votre marque plus attractive dans notre réseau. »</div><p class="note">Entre 30 et 60 € : qualifiez au cas par cas avec le taux de commission (Q13).</p>`},
+      {l:"Oui, panier élevé", r:`<div class="say">« C'est un vrai atout. Une commission sur un panier élevé est très attractive pour les créateurs, qui ont toutes les raisons de parler de vous. »</div>`},
+      {l:"Oui, mais notre site est techniquement complexe", r:`<div class="say">« Le suivi par code promo fonctionne sans aucune intégration technique, même si l'acheteur n'a jamais cliqué sur un lien. »</div>`},
+      {l:"Nous avons une application, ou nous cherchons des contacts", r:`<div class="say">« On rémunère alors au téléchargement ou au formulaire rempli. Le principe reste le même : vous payez un résultat. »</div>`},
+      {l:"Pas de site marchand (magasin, Amazon uniquement)", r:`<p>On écarte poliment :</p><div class="say">« Notre modèle repose sur la mesure des ventes en ligne. Aujourd'hui, nous ne pourrions pas vous garantir des résultats mesurables, et je préfère être honnête avec vous. Le jour où vous lancez votre site, reparlons-en. »</div><p>Dans HubSpot : « non qualifié », relance à 6 mois.</p>`}
+    ],
+    inter:`<p><b>Marque étrangère :</b> la règle reste la même. Un site marchand qui <b>livre en France</b> est indispensable.</p><div class="say">« Votre site livre-t-il déjà en France, avec des prix en euros ? »</div><p>Si ce n'est pas le cas, on écarte poliment et on relance quand le site est prêt.</p>`
+  }
+  ]
+},
+{
+  id:"l2", n:2, title:"Diagnostiquer", badge:"L'Enquêteur", ico:"🔍",
+  sub:"Mesurer la maturité du prospect et faire ressortir les objections cachées.",
+  cards:[
+  {
+    id:"q4", tag:"Q4", q:"Avez-vous déjà fait des campagnes avec des créateurs ?",
+    obj:"Si oui, relancez toujours : « Quels résultats avez-vous obtenus, et qu'est-ce qui vous a déçu ? »",
+    answers:[
+      {l:"Non, jamais", r:`<div class="say">« Vous démarrez au bon moment. Plus de 3 000 marques ont lancé l'influence rémunérée à la vente cette année, et beaucoup d'autres ne l'ont pas encore fait. L'avantage pour un premier pas : vous ne payez une commission que sur une vente réalisée. Vous testez donc sans risque sur votre budget. »</div>`},
+      {l:"Oui, et j'ai été satisfait", r:`<div class="say">« Qu'est-ce qui a le mieux fonctionné ? »</div><p>Puis :</p><div class="say">« Notre rôle est de transformer ces réussites ponctuelles en programme durable, avec des créateurs ambassadeurs qui parlent de vous toute l'année. »</div>`},
+      {l:"Oui, mais c'était cher pour peu de ventes", r:`<p class="note"><b>Objection la plus fréquente.</b></p><div class="say">« Vous payiez un tarif fixe sans garantie de résultat. Chez nous, la commission est versée uniquement sur une vente mesurée. En moyenne, 1 € de commission versé aux créateurs génère 11 € de chiffre d'affaires (Baromètre de l'Influence 2026). »</div>`},
+      {l:"Oui, mais les créateurs ne convenaient pas à ma marque", r:`<div class="say">« Notre réseau est sélectionné, et c'est vous qui validez chaque créateur avant toute collaboration. Vous gardez la maîtrise de votre image. »</div>`},
+      {l:"Oui, mais je n'ai pas pu mesurer l'impact", r:`<p>Enchaînez sur la mesure par lien suivi et code promo, détaillée en Q6.</p>`},
+      {l:"Oui, en gérant tout nous-mêmes", r:`<div class="say">« C'est souvent très chronophage, et difficile à mesurer. La plateforme rassemble au même endroit la recherche de créateurs, les échanges, les envois et le suivi des ventes. »</div>`}
+    ]
+  },
+  {
+    id:"q4b", tag:"Q5", q:"Quels sont vos principaux défis lorsqu'il s'agit d'activer des créateurs ?",
+    obj:"Faire exprimer la difficulté principale du prospect : c'est elle qui justifiera l'offre recommandée en Q15.",
+    answers:[
+      {l:"Trouver les bons créateurs pour ma marque", r:`<div class="say">« C'est la difficulté numéro un. Notre réseau compte 5 000 créateurs sélectionnés en France, dans plus de 14 univers. Vous les recherchez par thème, audience et réseau social, vous consultez leurs statistiques, et c'est vous qui validez chaque profil. »</div><p class="note">Si le prospect veut être aidé : aide au recrutement, à partir de 1 000 € HT, avec une sélection sur mesure.</p>`},
+      {l:"Les faux abonnés, la fiabilité des audiences", r:`<div class="say">« Chaque créateur est évalué avant d'entrer dans le réseau : authenticité de l'audience, engagement réel, résultats passés. Et comme vous ne payez qu'à la vente, un créateur à l'audience gonflée ne vous coûte rien : il ne vend pas. »</div>`},
+      {l:"Le temps : contacter, relancer, envoyer les produits", r:`<div class="say">« C'est souvent ce qui fait abandonner les marques. La plateforme rassemble tout au même endroit : recherche, messagerie, messages groupés, envois de produits et suivi des ventes. Et si vous n'avez vraiment pas le temps, notre équipe s'en charge pour vous, de la sélection au bilan. »</div><p class="note">Approfondissez avec la Q10 : combien d'heures par semaine ?</p>`},
+      {l:"Mesurer ce que ça rapporte vraiment", r:`<div class="say">« Avec un lien suivi ou un code promo par créateur, chaque vente est attribuée. Vous voyez en temps réel le chiffre d'affaires, les clics et les commissions, par créateur, par produit et par pays. Vous savez exactement qui vend, et vous pouvez le prouver en interne. »</div>`},
+      {l:"Le coût : des tarifs de créateurs élevés et imprévisibles", r:`<div class="say">« C'est tout l'intérêt de la performance : la commission n'est versée que sur une vente réalisée. Votre coût suit vos ventes. On n'ajoute un fixe que pour des créateurs plus connus, et uniquement si vous le décidez. »</div>`},
+      {l:"Convaincre les créateurs de parler de ma marque", r:`<div class="say">« Les créateurs choisissent les marques qui leur ressemblent et où ils gagnent bien leur vie. On joue sur trois leviers : une commission attractive, l'envoi de produits pour qu'ils testent, et une mise en avant de votre marque auprès de tout notre réseau. »</div><p class="note">Mise en avant dans l'application : 500 € HT.</p>`},
+      {l:"Les garder dans la durée, au-delà d'une opération", r:`<div class="say">« C'est notre conviction : l'influence ne s'achète pas, elle se construit. Avec un programme ambassadeur privé, vous animez un groupe de créateurs fidèles qui parlent de vous toute l'année, et vous suivez leurs résultats dans la durée. »</div><p class="note">Abonnement adapté : AMBASSADOR.</p>`},
+      {l:"Respecter le cadre légal", r:`<div class="say">« Depuis la loi de juin 2023, la marque et le créateur sont responsables ensemble des publications. Dans nos campagnes accompagnées, nous validons les contenus avec vous avant publication, mentions obligatoires comprises. »</div>`},
+      {l:"Aucun défi particulier, tout va bien", r:`<div class="say">« Tant mieux. Qu'est-ce qui vous empêcherait aujourd'hui de faire deux fois plus de ventes avec les créateurs ? »</div><p>La réponse fait souvent ressortir le vrai défi : temps, budget ou recrutement.</p>`}
+    ],
+    inter:`<p><b>Marque étrangère :</b> les défis cités sont souvent les mêmes, avec trois difficultés en plus. Ne pas connaître les créateurs français, ne pas parler la langue, ne pas maîtriser les codes culturels ni la loi de juin 2023.</p><div class="say">« C'est exactement pour cela que nous vous proposons un interlocuteur dédié, qui parle votre langue. Il sélectionne avec vous les créateurs français, adapte vos messages aux codes du marché et anime les créateurs au quotidien, en français. »</div>`,
+    tip:`<b>Notez le défi principal</b> dans le champ de notes : il servira à justifier l'offre recommandée en Q15 (« Vous m'avez dit que votre difficulté était… »).`
+  },
+  {
+    id:"q5", tag:"Q6", q:"Comment mesurez-vous aujourd'hui la rentabilité de vos actions d'influence ?",
+    obj:"Faire passer le prospect d'une logique de visibilité à une logique de ventes.",
+    answers:[
+      {l:"Je ne la mesure pas, ou seulement par la portée", r:`<div class="say">« C'est le cas de la majorité des marques. Le marché change : on ne mesure plus seulement ce qu'un contenu a été vu, mais ce qu'il a vendu. Avec un lien suivi ou un code promo par créateur, vous voyez chaque vente, par créateur et par produit. »</div>`},
+      {l:"Avec des codes promo, suivis à la main", r:`<div class="say">« Vous avez déjà la bonne logique. On l'automatise : chaque code est rattaché à un créateur et vos résultats se mettent à jour en temps réel. »</div>`},
+      {l:"Je suis précisément le chiffre d'affaires et la rentabilité", r:`<p>Parlez sa langue, avec le repère de son secteur (Boîte à outils, onglet « Repères du baromètre ») :</p><div class="say">« Dans votre secteur, 1 € de commission génère en moyenne X € de chiffre d'affaires. »</div>`}
+    ],
+    tip:`<b>Attention :</b> ce ratio n'est pas un retour sur investissement complet, car il ne tient pas compte des produits offerts ni des frais fixes. Présentez-le toujours comme « le chiffre d'affaires généré pour 1 € de commission ».`
+  },
+  {
+    id:"q6", tag:"Q7", q:"Connaissez-vous l'affiliation ?",
+    obj:"S'assurer que le prospect a les bases, et désamorcer une éventuelle image négative.",
+    answers:[
+      {l:"Non", r:`<div class="say">« L'affiliation est un partenariat dans lequel vous ne payez que des résultats. Concrètement, ça fonctionne en quatre temps. »</div>
+<ul><li><b>Vous fixez une commission</b>, le plus souvent un pourcentage du montant de la vente. Elle peut aussi être un montant fixe par inscription ou par téléchargement.</li>
+<li><b>Chaque partenaire reçoit un lien suivi ou un code promo</b> qui lui est propre.</li>
+<li><b>Quand un acheteur commande</b> par ce lien ou avec ce code, la vente est automatiquement attribuée au partenaire.</li>
+<li><b>Le partenaire touche sa commission</b> sur cette vente. Pas de vente, pas de coût.</li></ul>
+<p>Illustrez avec un exemple :</p><div class="say">« Une créatrice recommande votre crème à 40 €, avec une commission de 12 %. 50 de ses abonnées l'achètent : vous réalisez 2 000 € de ventes et versez 240 € de commission. Si personne n'achète, vous ne payez rien. »</div>
+<p>Puis la différence avec la publicité classique :</p><div class="say">« Avec un post sponsorisé, vous payez d'avance sans savoir ce qu'il rapportera. En affiliation, c'est l'inverse : vous payez après la vente, et vous maîtrisez votre coût pour chaque nouveau client. »</div>`},
+      {l:"De nom seulement", r:`<p>Donnez d'abord la définition simple :</p><div class="say">« Vous versez une commission à un partenaire sur chaque vente qu'il vous apporte, mesurée par un lien ou un code promo qui lui est propre. Pas de vente, pas de coût. »</div>
+<p>Puis montrez comment le modèle a évolué :</p><div class="say">« Pendant longtemps, ces partenaires étaient surtout des sites de comparaison, de bons plans ou de cashback. Aujourd'hui, ce sont de plus en plus des créateurs. En France, en un an, l'affiliation par les créateurs a généré 3,6 millions de ventes et 376 millions d'euros de chiffre d'affaires (Baromètre de l'Influence 2026). »</div>
+<p>Si le prospect veut le détail, déroulez les quatre étapes de la réponse « Non ».</p>`},
+      {l:"« Comment savez-vous qu'une vente vient du créateur ? »", r:`<div class="say">« Deux méthodes, qu'on peut combiner. Le lien suivi : quand l'acheteur clique sur le lien du créateur, la vente lui est attribuée s'il commande dans la période prévue. Le code promo : il est rattaché à un seul créateur, donc la vente lui est attribuée même si l'acheteur n'a jamais cliqué sur un lien. »</div>
+<p>Si le prospect a déjà un programme d'affiliation :</p><div class="say">« Nous respectons le paramétrage de votre programme : distinction entre anciens et nouveaux clients, durée d'attribution, etc. »</div>`},
+      {l:"« Et si le client retourne le produit ? »", r:`<div class="say">« Une vente annulée ou retournée ne donne pas lieu à commission. Vous ne payez que les ventes réellement conservées. »</div>`},
+      {l:"Oui, mais j'en ai une image négative (cashback, codes promo)", r:`<div class="say">« Je comprends. Le cashback touche surtout des acheteurs déjà décidés, et il associe votre marque à la promotion. Un créateur fait l'inverse : il teste votre produit, le montre, et le fait découvrir à une communauté qui ne vous connaissait pas et qui lui fait confiance. C'est du contenu de recommandation, simplement rémunéré comme de l'affiliation. »</div>
+<p>Rassurez sur l'image :</p><div class="say">« Vous gardez la main : vous validez chaque créateur, et le code promo n'est pas obligatoire. On peut aussi proposer un cadeau ou la livraison offerte plutôt qu'une remise. »</div>`},
+      {l:"Oui, j'ai déjà un programme d'affiliation", r:`<div class="say">« Parfait, vous connaissez déjà la logique. Nous apportons ce qui manque souvent à ces programmes : des créateurs, recrutés, animés et accompagnés au quotidien. »</div><p>Enchaînez sur la Q9, réponse « Un réseau d'affiliation ».</p>`}
+    ]
+  },
+  {
+    id:"q7", tag:"Q8", q:"Connaissez-vous l'influence à la performance ?",
+    obj:"Présenter le modèle comme la rencontre de la recommandation et de la rémunération à la vente.",
+    answers:[
+      {l:"Non, ou vaguement", r:`<div class="say">« C'est la rencontre des deux : la force de recommandation d'un créateur, et la rémunération à la vente de l'affiliation. Un chiffre l'illustre bien : 86 % des contenus qui citent une marque sont spontanés. Vos clients parlent probablement déjà de vous. L'idée est d'organiser cette recommandation et de la récompenser. »</div>`},
+      {l:"« Les créateurs ne travaillent pas qu'à la commission »", r:`<div class="say">« Vous avez raison, et c'est pour cela que nous ne nous limitons pas à la commission. Selon votre attractivité, on ajoute un envoi de produits, une rémunération au clic, ou un fixe pour les créateurs plus importants. Le baromètre le confirme : les dispositifs les plus performants combinent ces leviers. »</div>`},
+      {l:"« Mon produit ne s'y prête pas »", r:`<p>Citez le repère de son secteur (Boîte à outils). Si le secteur n'y figure pas :</p><div class="say">« Quels sont vos clients les plus fidèles ? Ce sont eux qu'on cherche à retrouver chez les créateurs. »</div>`}
+    ],
+    tip:`<b>Argument de légitimité, à placer ici :</b> « Nous co-rédigeons ce baromètre avec le CPA et l'UMICC. Notre CEO, Grégory Bocquenet, en signe le chapitre consacré à l'affiliation. »`
+  },
+  {
+    id:"q8", tag:"Q9", q:"Travaillez-vous déjà avec une plateforme d'affiliation ou un prestataire d'influence ?",
+    obj:"Repérer la concurrence et les partenaires en place, sans jamais les critiquer.",
+    answers:[
+      {l:"Rien aujourd'hui", r:`<p>Passez à la phase 3.</p>`},
+      {l:"Un prestataire d'influence, au forfait", r:`<div class="say">« Nous ne vous demandons pas d'arrêter. Une campagne au forfait sert vos temps forts ; nous construisons à côté un programme qui vend toute l'année, payé uniquement aux résultats. »</div>`},
+      {l:"Un réseau d'affiliation (Awin, Effinity…)", r:`<div class="say">« Parfait, nous travaillons avec les réseaux d'affiliation. Nous vous proposons une réunion à trois, avec vous et votre réseau, pour organiser l'arrivée de nos créateurs dans votre programme. »</div><p>Si le réseau tarde :</p><div class="say">« Votre demande pèsera plus que la nôtre. Pouvez-vous leur indiquer que vous souhaitez travailler avec nous ? »</div><p class="note"><b>Action :</b> obtenir le nom du contact chez le réseau avant la fin de l'appel.</p>`},
+      {l:"Une plateforme concurrente d'influence à la performance", r:`<div class="say">« Qu'est-ce qui vous plaît, et qu'est-ce qui vous manque ? »</div><p>Puis mettez en avant trois différences :</p><ul><li>une équipe française qui vous accompagne ;</li><li>un réseau sélectionné, dont vous validez les profils ;</li><li>le choix entre gérer seul ou être accompagné.</li></ul>`}
+    ],
+    tip:`<b>Règle d'or :</b> on ne critique jamais un concurrent nommément. Certains, comme Effinity, sont aussi partenaires du baromètre.`
+  }
+  ]
+},
+{
+  id:"l3", n:3, title:"Comprendre les besoins", badge:"Le Conseiller", ico:"🧭",
+  sub:"Évaluer les moyens du prospect pour l'orienter vers l'autonomie ou l'accompagnement.",
+  cards:[
+  {
+    id:"q9", tag:"Q10", q:"Qui s'occupe de l'influence chez vous, et combien de temps peut-il y consacrer ?",
+    obj:"Relance : « Concrètement, combien d'heures par semaine ? » En dessous de 2 heures, recommandez l'accompagnement.",
+    answers:[
+      {l:"Une personne dédiée, avec du temps", r:`<p>Profil autonome.</p><div class="say">« La plateforme va lui faire gagner un temps précieux : recherche de créateurs, échanges, envois et suivi des ventes au même endroit. »</div><p>Orientez vers un abonnement (STARTER, AMBASSADOR ou CONQUEST).</p>`},
+      {l:"Quelqu'un, mais avec peu de temps", r:`<p>Profil mixte.</p><div class="say">« Dans ce cas, on combine les deux. Votre programme tourne en continu sur la plateforme, et notre équipe prend le relais sur vos temps forts. »</div>`},
+      {l:"Personne", r:`<div class="say">« C'est justement notre rôle. Une équipe dédiée prend tout en charge : recherche des créateurs, suivi des publications, bilan des ventes. »</div><p>Orientez vers une campagne accompagnée.</p>`},
+      {l:"Une agence externe", r:`<p>Reprenez la réponse de la Q9 (prestataire au forfait).</p>`}
+    ]
+  },
+  {
+    id:"q10", tag:"Q11", q:"Pensez-vous pouvoir gérer vos campagnes de façon autonome ?",
+    obj:"Vérifier que l'autonomie est réaliste, pour éviter un client qui décroche après 3 mois.",
+    answers:[
+      {l:"Oui", r:`<p>Vérifiez d'abord :</p><div class="say">« Qui répondra aux créateurs, et sous quel délai ? »</div><p>Puis :</p><div class="say">« Parfait. On vous accompagne pour la prise en main, et l'équipe support reste disponible. »</div><p class="note">Pour un nouvel utilisateur, proposez l'aide à la prise en main (à partir de 750 € HT).</p>`},
+      {l:"Non, je préfère déléguer", r:`<p>Campagne accompagnée : envoi de produits, bons plans ou hybride, selon l'objectif de la Q2.</p>`},
+      {l:"Je ne sais pas", r:`<div class="say">« Commençons par une première campagne accompagnée. Vous verrez comment nous travaillons, puis vous reprendrez la main sur la plateforme quand vous le souhaiterez. »</div><p class="note">C'est le chemin le plus sûr : le client découvre la valeur de l'accompagnement et garde l'abonnement ensuite.</p>`},
+      {l:"« Vous êtes une agence ? »", r:`<div class="say">« Nous sommes une plateforme, avec une équipe d'experts. La technologie vous permet de piloter et de mesurer. L'équipe vous accompagne quand vous en avez besoin. Vous choisissez le niveau qui vous convient. »</div>`}
+    ]
+  },
+  {
+    id:"q11", tag:"Q12", q:"Quels profils de créateurs recherchez-vous, et avez-vous besoin d'aide pour les trouver ?",
+    obj:"Conseiller sur la taille des créateurs, et rassurer sur la fiabilité du réseau.",
+    answers:[
+      {l:"Je sais ce que je veux, mais pas où les trouver", r:`<div class="say">« Notre réseau compte 5 000 créateurs sélectionnés dans plus de 14 univers. Vous les recherchez par thème, par audience et par réseau social, et vous validez chaque profil. »</div>`},
+      {l:"Je ne sais pas quel profil choisir", r:`<div class="say">« Pour vendre, les petits et moyens créateurs sont souvent les plus efficaces. Ceux entre 10 000 et 50 000 abonnés obtiennent en moyenne 5 % d'engagement, soit plus du double des profils à plus d'un million. En affiliation, près de 8 publications sur 10 viennent de créateurs de moins de 250 000 abonnés. On garde les grands profils pour un lancement ou un temps fort. »</div>`},
+      {l:"Je veux des créateurs très connus", r:`<div class="say">« C'est possible, dans une campagne hybride. Ces profils ne travaillent pas à la seule commission : on ajoute un fixe. Ils servent votre notoriété, et nous mesurons aussi les ventes qu'ils génèrent. »</div>`},
+      {l:"J'ai déjà mes créateurs", r:`<div class="say">« C'est même ce que nous conseillons. Vous les faites venir sur la plateforme, vous suivez leurs ventes au même endroit, et on complète avec notre réseau. Si vous le souhaitez, notre équipe pilote leur arrivée pour vous. »</div><p class="note">Aide au recrutement : à partir de 1 000 € HT.</p>`},
+      {l:"J'ai peur des faux abonnés", r:`<div class="say">« Chaque créateur du réseau est évalué avant d'entrer : authenticité de l'audience, engagement réel, résultats passés. Vous voyez ses statistiques, et c'est vous qui validez. »</div>`}
+    ],
+    inter:`<p><b>Marque étrangère :</b> l'enjeu est de trouver des créateurs <b>français</b> sans connaître le marché.</p><div class="say">« Votre interlocuteur dédié sélectionne avec vous les créateurs qui correspondent à votre univers, adapte votre brief et vos messages aux codes français, puis anime les créateurs au quotidien, en français. »</div><p>Outils à citer : Discover et Insights (inclus dans AMBASSADOR) pour repérer et auditer les créateurs français.</p>`
+  }
+  ]
+},
+{
+  id:"l4", n:4, title:"Cadrer", badge:"Le Stratège", ico:"♟️",
+  sub:"Aborder la commission, le budget, les décideurs et le calendrier.",
+  cards:[
+  {
+    id:"q12", tag:"Q13", q:"Quel taux de commission êtes-vous prêts à reverser sur une vente, et pouvez-vous offrir des produits aux créateurs ?",
+    obj:"Dans un modèle au coût par acquisition, c'est ainsi qu'on parle budget, sans être frontal.",
+    answers:[
+      {l:"Comment fonctionne la commission ?", r:`<div class="say">« Vous fixez une commission sur chaque vente. Shop My Influence en conserve 30 %, le créateur reçoit le reste. Exemple : sur un panier de 80 € avec une commission de 10 %, vous versez 8 €, dont 5,60 € pour le créateur. Vous ne payez rien en plus. »</div>`},
+      {l:"Un taux proche de la moyenne du secteur", r:`<div class="say">« C'est dans la moyenne du marché, les créateurs vont s'y retrouver. »</div>`},
+      {l:"Un taux inférieur à la moyenne", r:`<div class="say">« Les créateurs choisissent les marques où ils gagnent le mieux leur vie. Dans votre secteur, la moyenne est de X %. On peut commencer avec un taux plus élevé sur les 3 premiers mois pour attirer les bons profils, puis l'ajuster selon les résultats. Vous pouvez aussi compenser par un envoi de produits ou une rémunération au clic. »</div>`},
+      {l:"Un taux inférieur à 5 %", r:`<div class="say">« En dessous de 5 %, les créateurs ont peu de raisons de parler de vous. Je vous propose de comparer avec les marques de votre secteur déjà présentes sur notre plateforme. Je vous montrerai ce qui fonctionne le mieux lors de notre prochain rendez-vous. »</div><p class="note">Le benchmark sectoriel devient le motif du second rendez-vous.</p>`},
+      {l:"Je ne sais pas", r:`<p>Calculez ensemble, en direct (Boîte à outils, onglet « Calcul de la commission ») :</p><div class="say">« Quel est votre panier moyen, et combien êtes-vous prêt à payer pour gagner un nouveau client ? »</div>`},
+      {l:"Produits offerts : oui", r:`<div class="say">« Pour recommander sincèrement un produit, un créateur doit d'abord l'avoir essayé. »</div><p>La campagne avec envoi de produits devient possible.</p>`},
+      {l:"Produits offerts : non, ou produit trop cher", r:`<div class="say">« On compense avec une commission plus attractive ou une rémunération au clic. Pour un produit coûteux, on peut aussi en prêter un, ou réserver l'envoi à quelques créateurs bien choisis. »</div>`},
+      {l:"« Combien ça coûte au total ? »", r:`<div class="say">« Votre coût se décompose en deux parties. Un abonnement fixe et sans engagement, à partir de 99 € HT par mois. Et des commissions, versées uniquement quand une vente a lieu. Vous ne financez donc pas de résultats incertains. »</div>`},
+      {l:"« C'est trop cher » (accompagnement)", r:`<div class="say">« Comparons avec ce que ça vous coûterait en interne : rechercher, contacter, relancer et suivre 10 créateurs, c'est plusieurs semaines de travail. Ici, l'équipe s'en charge, les publications sont garanties, et c'est vous qui validez les profils. »</div>`}
+    ],
+    inter:`<p><b>Marque étrangère :</b> ajoutez l'argument du cadre légal.</p><div class="say">« Depuis la loi de juin 2023, l'influence est strictement encadrée en France : mentions obligatoires, produits interdits, responsabilité partagée entre la marque et le créateur. Votre interlocuteur dédié garantit votre conformité. »</div>`
+  },
+  {
+    id:"q13", tag:"Q14", q:"Qui prend la décision chez vous, et quand souhaitez-vous lancer la campagne ?",
+    obj:"Identifier les décideurs et caler un calendrier à partir des temps forts du prospect.",
+    answers:[
+      {l:"Je décide seul", r:`<p>Passez à la phase 5.</p>`},
+      {l:"La décision se prend à plusieurs", r:`<div class="say">« Qu'est-ce qui comptera le plus pour eux ? »</div><p>Puis :</p><div class="say">« Je vous prépare une synthèse chiffrée, adaptée à leurs questions. Je peux aussi la présenter avec vous. »</div><p class="note"><b>Action :</b> obtenir le nom et la fonction des décideurs.</p>`},
+      {l:"Pas avant plusieurs mois", r:`<p>Partez de leur prochain temps fort et remontez le calendrier :</p><div class="say">« Il faut compter environ 6 semaines entre le démarrage et les premières publications : paramétrage, sélection des créateurs, envoi des produits. Pour être prêt pour [temps fort], il faudrait démarrer le [date]. »</div>`},
+      {l:"Le plus vite possible", r:`<p>Phase 5, directement vers la proposition.</p>`},
+      {l:"« Je dois réfléchir »", r:`<div class="say">« Bien sûr. Pour que je vous envoie les bonnes informations : qu'est-ce qui vous fait encore hésiter ? »</div><p>La réponse révèle l'objection réelle : revenez à la question concernée.</p>`}
+    ],
+    inter:`<p><b>Marque étrangère :</b> appuyez-vous sur la méthode des 90 premiers jours du deck Inter.</p><ul><li><b>Semaines 1 et 2 :</b> appel de démarrage, analyse de la marque et des concurrents en France, paramétrage.</li><li><b>Semaines 3 à 6 :</b> sélection et validation des créateurs, envoi des produits, premières publications.</li><li><b>Semaines 7 à 12 :</b> montée en puissance, ajustements, bilan à 90 jours.</li></ul>`
+  }
+  ]
+},
+{
+  id:"l5", n:5, title:"Conclure", badge:"Le Négociateur", ico:"🤝",
+  sub:"Recommander la bonne offre, gérer l'essai et fixer le prochain rendez-vous.",
+  cards:[
+  {
+    id:"q14", tag:"Q15", q:"Présenter l'offre adaptée",
+    obj:"« D'après ce que vous m'avez dit, voici l'offre qui vous correspond. »",
+    intro:`<b>Trois règles :</b><br>1. Reformuler avant de proposer : « Si je résume, vous cherchez [objectif], vous avez [ressources] et vous voulez [profils]. »<br>2. Recommander une offre, deux au maximum. Présenter tout le catalogue fait reculer la décision.<br>3. Justifier par les réponses du prospect, pas par les fonctionnalités. La grille d'orientation est dans la Boîte à outils.`,
+    answers:[
+      {l:"Le prospect adhère", r:`<p>Passez à la Q16 ou à la Q17, selon sa maturité.</p>`},
+      {l:"Il hésite entre deux offres", r:`<div class="say">« Commencez par la plus simple. Sans engagement, vous pourrez passer à l'offre supérieure à tout moment. »</div>`},
+      {l:"Il trouve l'offre trop chère", r:`<p>Reprenez la réponse de la Q13 : un fixe sans engagement, et des commissions versées seulement en cas de vente.</p><p class="note"><b>Jamais de prix bradé au premier rendez-vous.</b></p>`}
+    ],
+    inter:`<p><b>Marque étrangère :</b></p><ul><li><b>AMBASSADOR</b> (299 € HT/mois), présenté comme l'offre recommandée pour la France ;</li><li>le <b>pack d'implantation</b> : se faire connaître (500 € HT), prendre en main la plateforme (à partir de 750 € HT), recruter les premiers créateurs (à partir de 1 000 € HT) ;</li><li>l'argument de fin : la méthode des 90 premiers jours, avec un bilan à 90 jours.</li></ul>`
+  },
+  {
+    id:"q15", tag:"Q16", q:"Êtes-vous intéressés par un essai ?",
+    obj:"Il n'y a pas d'essai gratuit : la question devient un test d'engagement.",
+    answers:[
+      {l:"Le prospect est convaincu", r:`<div class="say">« Nos abonnements sont sans engagement, c'est le meilleur des essais : vous démarrez, vous mesurez, et vous restez si ça fonctionne. »</div><p>Passez à la signature ou au rendez-vous de lancement.</p>`},
+      {l:"Il demande un essai gratuit", r:`<div class="say">« Nous n'en proposons pas. L'abonnement est sans engagement, vous gardez donc toute liberté. »</div>`},
+      {l:"Il est indécis", r:`<p>On évoque le geste, sans jamais le valider :</p><div class="say">« Je comprends. Il existe des possibilités pour faciliter un premier pas. Je ne peux pas m'engager aujourd'hui, mais on peut en parler lors de notre prochain échange. »</div>`}
+    ],
+    tip:`<b>Règle stricte :</b> le mois STARTER offert n'est jamais validé au premier rendez-vous. Il est seulement évoqué, et il sert de raison au second.`
+  },
+  {
+    id:"q16", tag:"Q17", q:"Pouvons-nous fixer un prochain rendez-vous ?",
+    obj:"Toujours deux créneaux, dans les 10 jours : « Mardi 10 h ou jeudi 14 h, qu'est-ce qui vous arrange ? »",
+    answers:[
+      {l:"Le prospect accepte", r:`<p>Donnez un objectif précis au second rendez-vous :</p><ul><li>démonstration de la plateforme ;</li><li>benchmark des marques du secteur ;</li><li>présentation aux décideurs (Q14) ;</li><li>validation du geste commercial pour un indécis.</li></ul>`},
+      {l:"Il refuse de fixer une date", r:`<div class="say">« Pas de souci. Je vous envoie une synthèse aujourd'hui, et je vous rappelle le [date] pour avoir votre retour. Ça vous va ? »</div>`}
+    ],
+    inter:`<p><b>Marque étrangère :</b> envoyez le <b>deck Inter</b> avec le récapitulatif, et proposez le second rendez-vous avec l'interlocuteur dédié qui parle la langue du prospect.</p>`,
+    tip:`<b>Après l'appel, systématiquement :</b> récapitulatif par e-mail le jour même, avec le deck adapté (général ou Inter), et tout dans HubSpot : source, objectif, offre pressentie, décideurs, date de relance.`
+  }
+  ]
+}
+];
+
+/* =========================================================
+   BOÎTE À OUTILS
+   ========================================================= */
+const TOOLS = [
+ {t:"Repères du baromètre", h:`
+  <p class="src">Source : Baromètre de l'Influence CPA × UMICC, novembre 2026 (avril 2025 à mars 2026).</p>
+  <div class="tscroll"><table>
+  <tr><th>Secteur</th><th>CA pour 1 € de commission</th><th>Panier moyen</th><th>Commission moyenne versée au créateur</th></tr>
+  <tr><td>Mode</td><td>11 €</td><td>75 €</td><td>9 %</td></tr>
+  <tr><td>Beauté, santé</td><td>8 €</td><td>86 €</td><td>12 %</td></tr>
+  <tr><td>Maison, déco</td><td>17 €</td><td>148 €</td><td>6 %</td></tr>
+  <tr><td>Voyage</td><td>17 €</td><td>263 €</td><td>6 %</td></tr>
+  <tr><td>High-tech</td><td>8 €</td><td>176 €</td><td>12 %</td></tr>
+  <tr><td>Sport</td><td>9 €</td><td>87 €</td><td>11 %</td></tr>
+  <tr><td>Alimentation</td><td>7 €</td><td>80 €</td><td>15 %</td></tr>
+  <tr><td>Loisirs, culture</td><td>20 €</td><td>59 €</td><td>5 %</td></tr>
+  <tr><td>Automobile</td><td>37 €</td><td>209 €</td><td>3 %</td></tr>
+  <tr class="tot"><td>Moyenne</td><td>11 €</td><td></td><td></td></tr>
+  </table></div>
+  <div class="tip"><b>À dire tel quel :</b> ce ratio n'est pas un retour sur investissement complet. Il ne tient pas compte des produits offerts ni des frais fixes.</div>
+  <h3 style="margin:18px 0 8px;font-size:17px">Chiffres clés à citer</h3>
+  <div class="rule"><b>📈</b><span>Plus de 3 000 marques ont activé l'influence en affiliation cette année.</span></div>
+  <div class="rule"><b>💬</b><span>86 % des contenus qui citent une marque sont spontanés.</span></div>
+  <div class="rule"><b>🎯</b><span>Les créateurs de 10 000 à 50 000 abonnés obtiennent en moyenne 5 % d'engagement.</span></div>
+  <div class="rule"><b>👥</b><span>Près de 8 publications affiliées sur 10 viennent de créateurs de moins de 250 000 abonnés.</span></div>`},
+ {t:"Nos offres", h:`
+  <h3 style="margin:4px 0 6px;font-size:17px">Abonnements plateforme</h3>
+  <p class="src">Sans engagement, 20 % de réduction en paiement annuel. Commission Shop My Influence : 30 %, prélevés sur la commission du créateur.</p>
+  <div class="tscroll"><table>
+  <tr><th>Offre</th><th>Prix</th><th>Pour qui</th></tr>
+  <tr><td><b>STARTER</b></td><td>99 € HT/mois</td><td>Débuter, tester, apprendre. 10 créateurs contactés par mois.</td></tr>
+  <tr><td><b>AMBASSADOR</b></td><td>299 € HT/mois</td><td>Animer un groupe de créateurs fidèles : Discover, Insights, campagnes avec envoi de produits, messagerie, 25 créateurs par mois. Recommandé pour les marques étrangères.</td></tr>
+  <tr><td><b>CONQUEST</b></td><td>499 € HT/mois</td><td>Experts : recherche illimitée, accès aux contenus créés, 50 créateurs par mois, support premium.</td></tr>
+  </table></div>
+  <h3 style="margin:16px 0 6px;font-size:17px">Aides au lancement</h3>
+  <div class="tscroll"><table>
+  <tr><th>Aide</th><th>Prix</th><th>Contenu</th></tr>
+  <tr><td>Mise en avant dans l'application</td><td>500 € HT</td><td>Accueil de l'application, notification à tout le réseau, story Instagram, inspiration dédiée.</td></tr>
+  <tr><td>Prise en main</td><td>à partir de 750 € HT</td><td>Démonstration approfondie, puis suivi de 15 minutes par semaine pendant 4 semaines.</td></tr>
+  <tr><td>Recrutement</td><td>à partir de 1 000 € HT</td><td>Sélection sur mesure, intégration des créateurs historiques de la marque, bonnes pratiques.</td></tr>
+  </table></div>
+  <h3 style="margin:16px 0 6px;font-size:17px">Campagnes accompagnées</h3>
+  <div class="tscroll"><table>
+  <tr><th>Campagne</th><th>Prix</th><th>Pour qui</th></tr>
+  <tr><td>Envoi de produits</td><td>honoraires à partir de 2 000 €</td><td>Authenticité et rentabilité, créateurs petits et moyens, 10 créateurs minimum.</td></tr>
+  <tr><td>Bons plans</td><td>à partir de 1 000 € HT</td><td>Marques à culture promotionnelle, temps forts. 5 créateurs minimum.</td></tr>
+  <tr><td>Hybride</td><td>à partir de 5 000 € HT, créateurs inclus</td><td>Image et ventes, créateurs moyens et grands, 10 créateurs minimum.</td></tr>
+  </table></div>`},
+ {t:"Grille d'orientation", h:`
+  <p class="src">Pour préparer la Q15 à partir des réponses aux phases 1 à 4.</p>
+  <div class="tscroll"><table>
+  <tr><th>Profil du prospect</th><th>Offre recommandée</th></tr>
+  <tr><td>Débute et veut tester à petite échelle</td><td>STARTER</td></tr>
+  <tr><td>Autonome, veut animer un groupe de créateurs fidèles</td><td>AMBASSADOR</td></tr>
+  <tr><td>Expert, beaucoup de campagnes, veut récupérer les contenus</td><td>CONQUEST</td></tr>
+  <tr><td>Marque étrangère qui s'implante en France</td><td>AMBASSADOR et pack d'implantation</td></tr>
+  <tr><td>Marque peu connue des créateurs, ou en lancement</td><td>Ajouter la mise en avant (500 € HT)</td></tr>
+  <tr><td>Autonome, mais nouveau sur l'outil</td><td>Ajouter la prise en main (dès 750 € HT)</td></tr>
+  <tr><td>A déjà des créateurs, ou veut une sélection sur mesure</td><td>Ajouter le recrutement (dès 1 000 € HT)</td></tr>
+  <tr><td>Moins de 2 h/semaine, objectif de ventes et de contenus</td><td>Campagne avec envoi de produits</td></tr>
+  <tr><td>Culture promotionnelle, ou temps fort</td><td>Campagne bons plans</td></tr>
+  <tr><td>Objectif d'image et de ventes, créateurs plus connus</td><td>Campagne hybride</td></tr>
+  </table></div>`},
+ {t:"Calcul de la commission", h:`
+  <div class="calc">
+   <p class="src">À faire en direct avec le prospect.</p>
+   <label for="cp">Panier moyen (€)</label><input id="cp" type="number" value="80" min="0" oninput="calc()">
+   <label for="cc">Commission proposée par la marque (%)</label><input id="cc" type="number" value="10" min="0" step="0.5" oninput="calc()">
+   <div class="calcres">
+    <div><span>La marque verse par vente</span><strong id="r1">8,00 €</strong></div>
+    <div><span>Le créateur reçoit (70 %)</span><strong id="r2">5,60 €</strong></div>
+    <div><span>Shop My Influence (30 %)</span><strong id="r3">2,40 €</strong></div>
+   </div>
+   <div class="calcwarn" id="cw"></div>
+  </div>`},
+ {t:"Règles d'or", h:`
+  <div class="rule"><b>1</b><span>On présente en 30 secondes, puis on écoute. Le budget vient après les besoins.</span></div>
+  <div class="rule"><b>2</b><span>Chaque question fermée est suivie d'une relance ouverte : « comment », « qu'est-ce qui ».</span></div>
+  <div class="rule"><b>3</b><span>On ne dit jamais « agence » : on parle de plateforme, d'équipe et d'accompagnement.</span></div>
+  <div class="rule"><b>4</b><span>On ne critique jamais un concurrent nommément.</span></div>
+  <div class="rule"><b>5</b><span>Une offre recommandée, deux au maximum, justifiées par les mots du prospect.</span></div>
+  <div class="rule"><b>6</b><span>Jamais de prix bradé au premier rendez-vous. Le mois STARTER offert est seulement évoqué, et validé au second.</span></div>
+  <div class="rule"><b>7</b><span>Toujours deux créneaux pour le prochain rendez-vous, dans les 10 jours.</span></div>
+  <div class="rule"><b>8</b><span>Récapitulatif et deck adapté le jour même, HubSpot à jour.</span></div>`}
+];
+
+/* =========================================================
+   GUIDE D'ENTRETIEN : navigation libre, aucun blocage
+   ========================================================= */
+/* Adresse de l'équipe commerciale qui reçoit les synthèses : à modifier ici si besoin */
+const EQUIPE_EMAIL="sales@shopmyinfluence.fr";
+const KEY="smi-guide-entretien-v2";
+let S={i:0,sel:{},notes:{},parcours:"fr",showInter:{},info:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const ALL=LEVELS.flatMap(l=>l.cards.map(c=>Object.assign(c,{lv:l})));
+const N=ALL.length; // la synthèse est l'étape N
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+function progress(){
+  const n=ALL.filter(c=>S.sel[c.id]!==undefined).length;
+  document.getElementById("pfill").style.width=(n/N*100)+"%";
+  document.getElementById("ppct").textContent=n+"/"+N;
+}
+function side(){
+  return `<aside class="side">
+   <div class="switch" style="margin:0 0 6px;display:flex">
+    <button style="flex:1" class="${S.parcours!=="inter"?"on":""}" onclick="setParcours('fr')">🇫🇷 France</button>
+    <button style="flex:1" class="${S.parcours==="inter"?"on":""}" onclick="setParcours('inter')">🌍 Étrangère</button>
+   </div>
+   ${LEVELS.map(l=>`<h4>${l.n}. ${l.title}</h4>${l.cards.map(c=>{const k=ALL.indexOf(c);return `<button class="qi ${k===S.i?"on":""} ${S.sel[c.id]!==undefined?"done":""}" onclick="go(${k})"><b>${S.sel[c.id]!==undefined?"✓ ":""}${c.tag}</b><span>${c.q}</span></button>`}).join("")}`).join("")}
+   <h4>Fin</h4><button class="qi ${S.i===N?"on":""}" onclick="go(${N})"><b>📋</b><span>Synthèse de l'entretien</span></button>
+   <button class="sidebtn" onclick="newInterview()">＋ Nouvel entretien</button>
+  </aside>`;
+}
+function go(k){S.i=Math.max(0,Math.min(N,k));save();render();window.scrollTo({top:0,behavior:"smooth"})}
+function render(){
+  const app=document.getElementById("app");
+  app.innerHTML=`<div class="wrap layout">${side()}<section id="main">${S.i===N?summary():question(ALL[S.i])}</section></div>`;
+  progress();
+}
+function question(c){
+  const k=ALL.indexOf(c), sel=S.sel[c.id];
+  const inter=c.inter&&(S.parcours==="inter"||S.showInter[c.id]);
+  let h=`<div class="qcard">
+   <span class="phase">Phase ${c.lv.n} · ${c.lv.title}</span>${S.parcours==="inter"?`<span class="pill">Parcours marque étrangère</span>`:""}
+   <h2><span class="tag" style="vertical-align:middle;margin-right:8px">${c.tag}</span>${c.q}</h2>
+   <p class="obj">${c.obj}</p>`;
+  if(c.inter){
+    if(inter){h+=`<div class="inter">${c.inter}</div>`;if(S.parcours!=="inter")h+=`<button class="retry" onclick="toggleInter('${c.id}')">Masquer la variante marque étrangère</button>`;h+=`<div style="height:16px"></div>`}
+    else h+=`<div class="ctabs"><button onclick="toggleInter('${c.id}')">🌍 Voir la variante marque étrangère</button></div>`;
+  }
+  if(c.intro)h+=`<div class="intro">${c.intro}</div>`;
+  h+=`<p class="hint">Que répond le prospect ? Cliquez sur sa réponse.</p>`;
+  h+=c.answers.map((a,i)=>{
+    const on=sel===i;
+    let extra="";
+    if(on&&a.set&&a.set!==S.parcours)extra=`<button class="choose" onclick="setParcours('${a.set}')">${a.set==="inter"?"Passer en parcours marque étrangère":"Revenir au parcours standard"}</button>`;
+    return `<div class="ans ${on?"open sel":""}"><button onclick="pick('${c.id}',${i})">${a.l.startsWith("«")?a.l:`<em>« </em>${a.l}<em> »</em>`}</button><div class="reply">${a.r}${extra}</div></div>`;
+  }).join("");
+  if(c.tip)h+=`<div class="tip">${c.tip}</div>`;
+  h+=`<textarea class="notes" placeholder="Notes sur la réponse du prospect (reprises dans la synthèse)" oninput="note('${c.id}',this.value)">${esc(S.notes[c.id]||"")}</textarea>`;
+  h+=`<div class="nav"><button class="ghost" ${k===0?"disabled style='opacity:.4'":""} onclick="go(${k-1})">← Question précédente</button>
+      <button class="big" onclick="go(${k+1})">${k===N-1?"Voir la synthèse →":"Question suivante →"}</button></div></div>`;
+  return h;
+}
+function pick(id,i){
+  S.sel[id]=S.sel[id]===i?undefined:i;
+  const a=ALL.find(c=>c.id===id).answers[i];
+  if(S.sel[id]===i&&a.set)S.parcours=a.set;
+  save();render();
+}
+function note(id,v){S.notes[id]=v;save()}
+function toggleInter(id){S.showInter[id]=!S.showInter[id];save();render()}
+function setParcours(p){S.parcours=p;save();render()}
+function newInterview(){if(confirm("Démarrer un nouvel entretien ? Les réponses et notes de l'entretien en cours seront effacées.")){const com=(S.info||{}).commercial||"";S={i:0,sel:{},notes:{},parcours:"fr",showInter:{},info:{commercial:com}};save();render()}}
+
+/* Synthèse */
+function recapText(){
+  const I=S.info||{};
+  let t="SYNTHÈSE D'ENTRETIEN, SHOP MY INFLUENCE\n\nEntreprise : "+(I.entreprise||"")+"\nContact : "+(I.contact||"")+"\nCommercial : "+(I.commercial||"")+"\nDate : "+new Date().toLocaleDateString("fr-FR")+"\nParcours : "+(S.parcours==="inter"?"marque étrangère":"marque présente en France")+"\n";
+  LEVELS.forEach(l=>{t+="\n"+l.n+". "+l.title.toUpperCase()+"\n";l.cards.forEach(c=>{
+    const s=S.sel[c.id],n=(S.notes[c.id]||"").trim();
+    if(s===undefined&&!n)return;
+    t+="- "+c.tag+" "+c.q+"\n  Réponse : "+(s!==undefined?c.answers[s].l:"non abordée")+(n?"\n  Notes : "+n:"")+"\n";
+  })});
+  return t;
+}
+function summary(){
+  const rows=ALL.map(c=>{const s=S.sel[c.id],n=(S.notes[c.id]||"").trim();
+    return `<tr><td>${c.tag} · ${c.q}</td><td>${s!==undefined?`<b>${c.answers[s].l.startsWith("«")?c.answers[s].l:"« "+c.answers[s].l+" »"}</b>`:`<span class="empty">Non abordée</span>`}${n?`<div class="note" style="margin-top:4px">${esc(n)}</div>`:""}</td></tr>`}).join("");
+  return `<div class="qcard"><span class="phase">Fin de l'entretien</span><h2>📋 Synthèse de l'entretien</h2>
+   <p class="obj">Envoyez-la à l'équipe commerciale, et reprenez-la dans HubSpot et dans le récapitulatif envoyé au prospect le jour même, avec le ${S.parcours==="inter"?"deck Inter":"deck général"}.</p>
+   <div class="calc" style="margin-bottom:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px">
+    ${[["entreprise","Entreprise du prospect"],["contact","Interlocuteur (nom, fonction)"],["commercial","Commercial Shop My Influence"]].map(([k,l])=>`<div><label>${l}</label><input value="${esc((S.info||{})[k]||"")}" oninput="info('${k}',this.value)"></div>`).join("")}
+   </div>
+   <div class="tscroll"><table class="sum">${rows}</table></div>
+   <div class="nav"><button class="ghost" onclick="go(${N-1})">← Dernière question</button>
+   <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" id="cpy" onclick="copyRecap()">Copier la synthèse</button>
+   <button class="ghost" onclick="sendRecap()">✉ Texte à l'équipe</button>
+   <button class="ghost" onclick="downloadPDF()">⬇ Télécharger le PDF</button>
+   <button class="big" onclick="sendPDF()">📎 Envoyer la synthèse en PDF</button></span></div>
+   <div id="pdfmsg"></div>
+   <p class="src" style="margin-top:12px">« Envoyer la synthèse en PDF » crée le PDF et le joint à un nouvel e-mail : vous n'avez plus qu'à ajouter l'adresse du destinataire. « Texte à l'équipe » envoie la synthèse en texte à ${EQUIPE_EMAIL}.</p></div>`;
+}
+function info(k,v){S.info=S.info||{};S.info[k]=v;save()}
+function sendRecap(){
+  const I=S.info||{};
+  let body=recapText();
+  // Certaines messageries limitent la longueur d'un lien e-mail : la synthèse est aussi copiée.
+  try{navigator.clipboard&&navigator.clipboard.writeText(body)}catch(e){}
+  if(body.length>1800)body=body.slice(0,1700)+"\n\n[Synthèse tronquée par la messagerie : la version complète est copiée, collez-la ici.]";
+  const subject="Synthèse d'entretien : "+(I.entreprise||"prospect")+(I.commercial?" ("+I.commercial+")":"");
+  window.location.href="mailto:"+EQUIPE_EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+}
+function copyRecap(){
+  const t=recapText(),b=document.getElementById("cpy");
+  const ok=()=>{b.textContent="Synthèse copiée ✓";setTimeout(()=>b.textContent="Copier la synthèse",2000)};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>fallback(t,ok));else fallback(t,ok);
+}
+function fallback(t,ok){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}
+
+
+/* =========================================================
+   SYNTHÈSE EN PDF
+   ========================================================= */
+const C={noir:[13,20,44],indigo:[123,89,245],carotte:[255,113,49],gris:[95,99,120],texte:[30,34,52]};
+const lbl=l=>l.replace(/^«\s*|\s*»$/g,"");
+function pdfName(){const I=S.info||{};const e=(I.entreprise||"prospect").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9 _.-]/g,"").trim()||"prospect";const d=new Date();return `Synthese entretien ${e} ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.pdf`}
+function buildPDF(){
+  if(!window.jspdf)throw new Error("nolib");
+  const {jsPDF}=window.jspdf, d=new jsPDF({unit:"mm",format:"a4"});
+  const W=210,M=18,TW=W-2*M,B=280; let y=0;
+  const I=S.info||{};
+  const page=()=>{d.addPage();y=20};
+  const need=h=>{if(y+h>B)page()};
+  const para=(t,size,style,col,indent=0,gap=1.6)=>{d.setFont("helvetica",style);d.setFontSize(size);d.setTextColor(...col);
+    const lines=d.splitTextToSize(t,TW-indent);const lh=size*0.42;
+    lines.forEach(l=>{need(lh);d.text(l,M+indent,y+lh*0.8);y+=lh});y+=gap};
+  // En-tête
+  d.setFillColor(...C.noir);d.rect(0,0,W,40,"F");
+  d.setFillColor(...C.carotte);d.rect(0,40,W,1.4,"F");
+  d.setTextColor(207,194,247);d.setFont("helvetica","bold");d.setFontSize(9);d.text("SHOP MY INFLUENCE",M,14);
+  d.setTextColor(255,255,255);d.setFontSize(22);d.text("Synthèse d'entretien",M,26);
+  d.setFont("helvetica","normal");d.setFontSize(10);d.setTextColor(185,179,214);
+  d.text((I.entreprise||"Prospect")+"  ·  "+new Date().toLocaleDateString("fr-FR"),M,34);
+  y=50;
+  // Informations
+  const infos=[["Entreprise",I.entreprise],["Interlocuteur",I.contact],["Commercial",I.commercial],["Parcours",S.parcours==="inter"?"Marque étrangère qui s'implante en France":"Marque présente en France"]];
+  d.setFillColor(244,241,255);d.roundedRect(M,y,TW,30,3,3,"F");
+  infos.forEach((r,i)=>{const x=M+6+(i%2)*(TW/2),yy=y+9+Math.floor(i/2)*12;
+    d.setFont("helvetica","bold");d.setFontSize(8);d.setTextColor(...C.indigo);d.text(r[0].toUpperCase(),x,yy);
+    d.setFont("helvetica","normal");d.setFontSize(10.5);d.setTextColor(...C.texte);d.text(d.splitTextToSize(r[1]||"Non renseigné",TW/2-10)[0],x,yy+5.5)});
+  y+=40;
+  // Questions
+  const off=[];
+  LEVELS.forEach(l=>{
+    const items=l.cards.filter(c=>S.sel[c.id]!==undefined||(S.notes[c.id]||"").trim());
+    l.cards.filter(c=>!items.includes(c)).forEach(c=>off.push(c.tag));
+    if(!items.length)return;
+    need(16);
+    d.setFont("helvetica","bold");d.setFontSize(10);d.setTextColor(...C.indigo);d.text(("Phase "+l.n+" · "+l.title).toUpperCase(),M,y+4);
+    d.setDrawColor(...C.indigo);d.setLineWidth(.3);d.line(M,y+6.5,W-M,y+6.5);y+=11;
+    items.forEach(c=>{
+      const s=S.sel[c.id],n=(S.notes[c.id]||"").trim();
+      need(14);
+      para(c.tag+"  "+c.q,10.5,"bold",C.texte,0,1);
+      para("Réponse du prospect : "+(s!==undefined?lbl(c.answers[s].l):"non renseignée"),10,"normal",C.texte,4,n?0.8:3.5);
+      if(n)para("Notes : "+n,10,"italic",C.gris,4,3.5);
+    });
+    y+=2;
+  });
+  if(off.length){need(12);para("Questions non abordées : "+off.join(", "),9,"normal",C.gris,0,2)}
+  // Pied de page
+  const P=d.getNumberOfPages();
+  for(let i=1;i<=P;i++){d.setPage(i);d.setFont("helvetica","normal");d.setFontSize(8);d.setTextColor(...C.gris);
+    d.text("Shop My Influence  ·  Synthèse d'entretien",M,290);d.text(i+" / "+P,W-M,290,{align:"right"})}
+  return d.output("blob");
+}
+function pdfMsg(t,ok){const m=document.getElementById("pdfmsg");if(m)m.innerHTML=`<div class="fb ${ok?"ok":"ko"}" style="margin-top:12px">${t}</div>`}
+function saveBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function downloadPDF(){try{saveBlob(buildPDF(),pdfName());pdfMsg("PDF téléchargé ✓",true)}catch(e){pdfMsg("Impossible de créer le PDF : vérifiez votre connexion internet, puis réessayez.",false)}}
+async function sendPDF(){
+  const I=S.info||{};let blob;
+  try{blob=buildPDF()}catch(e){pdfMsg("Impossible de créer le PDF : vérifiez votre connexion internet, puis réessayez.",false);return}
+  const name=pdfName(),subject="Synthèse d'entretien : "+(I.entreprise||"prospect");
+  const text="Bonjour,\n\nVous trouverez ci-joint la synthèse de l'entretien"+(I.entreprise?" avec "+I.entreprise:"")+".\n\nBien cordialement,\n"+(I.commercial||"");
+  const file=new File([blob],name,{type:"application/pdf"});
+  // 1. Partage natif : le PDF est joint directement à un nouvel e-mail
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:subject,text});pdfMsg("Choisissez votre messagerie : le PDF est déjà en pièce jointe ✓",true);return}
+    catch(e){if(e&&e.name==="AbortError")return}
+  }
+  // 2. Sinon : PDF téléchargé + e-mail prérempli
+  saveBlob(blob,name);
+  setTimeout(()=>{window.location.href="mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(text)},400);
+  pdfMsg("Votre navigateur ne permet pas de joindre le fichier automatiquement. Le PDF « "+esc(name)+" » vient d'être téléchargé : glissez-le dans l'e-mail qui s'est ouvert.",true);
+}
+/* =========================================================
+   PANNEAUX
+   ========================================================= */
+function closeOv(id){document.getElementById(id).classList.remove("show")}
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("show")}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeOv("tools");closeOv("call")}});
+let toolIdx=0;
+function openTools(){renderTools();document.getElementById("tools").classList.add("show")}
+function renderTools(){
+  document.getElementById("ttabs").innerHTML=TOOLS.map((t,i)=>`<button class="${i===toolIdx?"on":""}" onclick="toolIdx=${i};renderTools()">${t.t}</button>`).join("");
+  document.getElementById("tbody").innerHTML=TOOLS[toolIdx].h;
+  if(TOOLS[toolIdx].t==="Calcul de la commission")calc();
+}
+const eur=v=>v.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+function calc(){
+  const p=parseFloat(document.getElementById("cp").value)||0,c=parseFloat(document.getElementById("cc").value)||0;
+  const t=p*c/100;
+  document.getElementById("r1").textContent=eur(t);
+  document.getElementById("r2").textContent=eur(t*.7);
+  document.getElementById("r3").textContent=eur(t*.3);
+  document.getElementById("cw").textContent=c<5?"⚠ En dessous de 5 %, c'est très compliqué : proposez un benchmark des marques du secteur.":"";
+}
+
+/* Recherche */
+function openCall(){document.getElementById("call").classList.add("show");const q=document.getElementById("q");q.focus();doSearch()}
+const strip=h=>h.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function hl(text,q){if(!q)return text;const n=norm(text),i=n.indexOf(q);if(i<0)return text;return text.slice(0,i)+"<mark>"+text.slice(i,i+q.length)+"</mark>"+text.slice(i+q.length)}
+function doSearch(){
+  const q=norm(document.getElementById("q").value.trim());
+  const out=[];
+  ALL.forEach((c,k)=>{
+    const hits=c.answers.filter(a=>!q||norm(a.l+" "+strip(a.r)).includes(q));
+    const cardHit=q&&norm(c.q+" "+c.obj+" "+strip(c.inter||"")+" "+strip(c.tip||"")).includes(q);
+    if(!q||hits.length||cardHit){
+      const list=(q&&!cardHit)?hits:c.answers;
+      out.push(`<div class="res"><span class="lab">Phase ${c.lv.n} · ${c.tag}</span> <button class="retry" style="margin:0 0 0 8px" onclick="closeOv('call');go(${k})">Aller à la question →</button><h4>${c.q}</h4>${list.map(a=>`<div class="a"><b>${a.l.startsWith("«")?hl(a.l,q):"« "+hl(a.l,q)+" »"}</b>${a.r}</div>`).join("")}${c.inter&&(S.parcours==="inter"||cardHit)?`<div class="a"><b>🌍 Marque étrangère</b>${c.inter}</div>`:""}</div>`);
+    }
+  });
+  document.getElementById("results").innerHTML=out.length?out.join(""):`<p class="src">Aucun résultat. Essayez un autre mot : « budget », « agence », « créateurs »…</p>`;
+}
+render();
+</script>
+</body>
+</html>
