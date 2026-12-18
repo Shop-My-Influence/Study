@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Commerciële gespreksgids Shop My Influence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Karla:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#7B59F5;--carotte:#FF7131;--noir:#0D142C;--lila:#CFC2F7;--beige:#FCD8BE;
+  --violet:#B81CCB;--bleu:#4FC1E9;--jaune:#FFCE53;--vert:#3DDC97;
+  --glass:rgba(255,255,255,.06);--glass2:rgba(255,255,255,.1);--line:rgba(255,255,255,.12);
+  --txt:#F4F1FF;--muted:#B9B3D6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Karla',system-ui,sans-serif;background:var(--noir);color:var(--txt);min-height:100vh;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-20%;z-index:-2;
+  background:radial-gradient(40% 35% at 15% 20%,rgba(123,89,245,.55),transparent 70%),
+  radial-gradient(35% 30% at 85% 15%,rgba(184,28,203,.4),transparent 70%),
+  radial-gradient(40% 35% at 80% 85%,rgba(255,113,49,.35),transparent 70%),
+  radial-gradient(30% 30% at 10% 90%,rgba(79,193,233,.25),transparent 70%);filter:blur(20px)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;opacity:.08;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* Koptekst */
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(13,20,44,.72);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:16px;padding:12px 0}
+.logo{height:30px;cursor:pointer}
+.htitle{font-weight:800;font-size:15px;letter-spacing:.02em;color:var(--lila);display:none}
+@media(min-width:760px){.htitle{display:block}}
+.prog{flex:1;display:flex;align-items:center;gap:10px;min-width:120px}
+.pbar{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.pfill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--indigo),var(--violet),var(--carotte));transition:width .6s ease}
+.ppct{font-weight:800;font-size:14px;min-width:42px;text-align:right}
+.hbtn{padding:9px 14px;border-radius:12px;background:var(--glass2);border:1px solid var(--line);font-weight:700;font-size:14px;white-space:nowrap;transition:.2s}
+.hbtn:hover{background:rgba(255,255,255,.18)}
+.hbtn.hot{background:var(--carotte);border-color:var(--carotte);color:#fff}
+
+/* Startpagina */
+.hero{padding:56px 0 28px;text-align:center}
+.kicker{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(123,89,245,.25);border:1px solid rgba(123,89,245,.5);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--lila)}
+.hero h1{font-size:clamp(30px,5.5vw,54px);font-weight:800;line-height:1.05;margin:18px 0 14px;letter-spacing:-.01em}
+.hero h1 span{background:linear-gradient(90deg,var(--lila),var(--carotte));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:0 auto;color:var(--muted);font-size:17px}
+.map{position:relative;margin:36px auto 30px;max-width:760px}
+.node{position:relative;display:flex;align-items:center;gap:18px;padding:18px 20px;margin:0 0 14px;border-radius:20px;background:var(--glass);border:1px solid var(--line);transition:.25s;text-align:left;width:100%}
+.node:not(.locked):hover{transform:translateY(-2px);background:var(--glass2);border-color:rgba(207,194,247,.4)}
+.node .num{flex:none;width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:26px;font-weight:800;background:linear-gradient(135deg,var(--indigo),var(--violet));box-shadow:0 8px 24px rgba(123,89,245,.35)}
+.node.done .num{background:linear-gradient(135deg,var(--carotte),var(--jaune));box-shadow:0 8px 24px rgba(255,113,49,.35)}
+.node.locked{opacity:.5;cursor:not-allowed}
+.node.locked .num{background:rgba(255,255,255,.08);box-shadow:none}
+.node h3{font-size:19px;font-weight:800}
+.node small{display:block;color:var(--muted);font-size:14px}
+.node .state{margin-left:auto;flex:none;font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.08)}
+.node.done .state{background:rgba(255,206,83,.18);color:var(--jaune)}
+.node.current .state{background:rgba(123,89,245,.3);color:var(--lila)}
+.mini{height:5px;border-radius:9px;background:rgba(255,255,255,.08);margin-top:8px;overflow:hidden;max-width:260px}
+.mini i{display:block;height:100%;background:var(--lila);width:0;transition:width .5s}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:10px 0 50px}
+.bdg{width:118px;padding:14px 8px;border-radius:18px;text-align:center;background:var(--glass);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--muted)}
+.bdg b{display:block;font-size:34px;filter:grayscale(1);opacity:.35;margin-bottom:4px}
+.bdg.on{color:var(--txt);border-color:rgba(255,206,83,.5);background:rgba(255,206,83,.08)}
+.bdg.on b{filter:none;opacity:1}
+.sect{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lila);text-align:center;margin-top:6px}
+
+/* Niveau */
+.lvhead{padding:34px 0 16px}
+.back{font-weight:700;color:var(--lila);font-size:15px;margin-bottom:14px}
+.lvhead h2{font-size:clamp(26px,4vw,40px);font-weight:800;line-height:1.1}
+.lvhead p{color:var(--muted);max-width:720px;margin-top:8px}
+.switch{display:inline-flex;margin-top:18px;padding:4px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.switch button{padding:9px 14px;border-radius:10px;font-weight:700;font-size:14px;color:var(--muted)}
+.switch button.on{background:var(--indigo);color:#fff}
+.switchlab{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:18px}
+.cards{padding:8px 0 60px}
+.card{border-radius:22px;background:var(--glass);border:1px solid var(--line);margin-bottom:16px;overflow:hidden;transition:border-color .3s}
+.card.valid{border-color:rgba(61,220,151,.45)}
+.chead{display:flex;align-items:flex-start;gap:14px;padding:20px 22px;width:100%;text-align:left}
+.tag{flex:none;font-weight:800;font-size:13px;padding:6px 10px;border-radius:10px;background:rgba(123,89,245,.3);color:var(--lila)}
+.card.valid .tag{background:rgba(61,220,151,.2);color:var(--vert)}
+.chead h3{font-size:18px;font-weight:800;line-height:1.3}
+.chead small{display:block;color:var(--muted);font-weight:500;font-size:14px;margin-top:4px}
+.chev{margin-left:auto;flex:none;font-size:18px;transition:transform .3s;color:var(--muted)}
+.card.open .chev{transform:rotate(180deg)}
+.cst{flex:none;font-size:12px;font-weight:800;padding:5px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--muted);white-space:nowrap}
+.card.valid .cst{background:rgba(61,220,151,.18);color:var(--vert)}
+.cbody{display:none;padding:0 22px 22px}
+.card.open .cbody{display:block}
+.ctabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.ctabs button{padding:8px 13px;border-radius:10px;font-weight:700;font-size:13px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted)}
+.ctabs button.on{background:rgba(255,113,49,.2);border-color:rgba(255,113,49,.6);color:#fff}
+.hint{font-size:14px;color:var(--muted);margin-bottom:10px}
+.intro{padding:14px 16px;border-radius:14px;background:rgba(79,193,233,.1);border:1px solid rgba(79,193,233,.3);margin-bottom:14px;font-size:15px}
+.ans{border-radius:14px;margin-bottom:8px;background:rgba(255,255,255,.04);border:1px solid var(--line);overflow:hidden}
+.ans>button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:13px 16px;font-weight:700;font-size:15px}
+.ans>button::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;border:2px solid var(--lila)}
+.ans.seen>button::before{background:var(--lila)}
+.ans>button em{font-style:normal;font-weight:600;color:var(--muted);font-size:13px;margin-right:2px}
+.reply{display:none;padding:2px 16px 16px 36px;font-size:15px}
+.ans.open .reply{display:block;animation:fade .35s ease}
+.reply p{margin-bottom:8px}
+.reply .say{padding:12px 14px;border-left:3px solid var(--carotte);background:rgba(255,113,49,.08);border-radius:0 12px 12px 0;margin:6px 0 10px}
+.reply ul{margin:6px 0 8px 18px}.reply li{margin-bottom:4px}
+.note{font-size:14px;color:var(--muted)}
+.note b{color:var(--jaune)}
+.tip{padding:12px 14px;border-radius:12px;background:rgba(255,206,83,.08);border:1px solid rgba(255,206,83,.3);font-size:14px;margin-top:12px}
+.tip b{color:var(--jaune)}
+.inter{padding:16px;border-radius:14px;background:rgba(255,113,49,.08);border:1px solid rgba(255,113,49,.35);font-size:15px}
+.inter .say{padding:12px 14px;border-left:3px solid var(--carotte);background:rgba(255,113,49,.08);border-radius:0 12px 12px 0;margin:8px 0}
+.inter ul{margin:6px 0 4px 18px}
+.choose{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--carotte);color:#fff;font-weight:800;font-size:14px}
+.check{margin-top:16px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(123,89,245,.22),rgba(184,28,203,.15));border:1px solid rgba(123,89,245,.45)}
+.check.lock{background:rgba(255,255,255,.04);border:1px dashed var(--line);color:var(--muted);font-size:14px;text-align:center}
+.check h4{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--lila);margin-bottom:6px}
+.check .qq{font-weight:700;font-size:16px;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin-bottom:8px;border-radius:12px;background:rgba(13,20,44,.5);border:1px solid var(--line);font-size:15px;font-weight:600;transition:.2s}
+.opt:hover:not([disabled]){border-color:var(--lila)}
+.opt.ok{border-color:var(--vert);background:rgba(61,220,151,.15)}
+.opt.ko{border-color:#ff5d7a;background:rgba(255,93,122,.12)}
+.fb{margin-top:8px;font-size:14px;padding:10px 12px;border-radius:10px}
+.fb.ok{background:rgba(61,220,151,.12);color:#c8f7e2}
+.fb.ko{background:rgba(255,93,122,.1);color:#ffd0d9}
+.retry{margin-top:8px;font-weight:800;color:var(--lila);font-size:14px}
+.lvfoot{text-align:center;padding:10px 0 70px}
+.big{padding:14px 22px;border-radius:14px;background:linear-gradient(90deg,var(--indigo),var(--violet));font-weight:800;font-size:16px;color:#fff}
+.big[disabled]{opacity:.4;cursor:not-allowed}
+
+/* Panelen */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(5,8,20,.7);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:30px 14px;overflow-y:auto}
+.overlay.show{display:flex}
+.panel{width:100%;max-width:900px;border-radius:24px;background:#141B38;border:1px solid var(--line);padding:24px;position:relative}
+.panel h2{font-size:26px;font-weight:800;margin-bottom:6px}
+.close{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:12px;background:var(--glass2);font-size:18px}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 18px}
+.ptabs button{padding:9px 14px;border-radius:10px;font-weight:700;font-size:14px;background:var(--glass);border:1px solid var(--line);color:var(--muted)}
+.ptabs button.on{background:var(--indigo);border-color:var(--indigo);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 14px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--lila);font-weight:800}
+tr.tot td{font-weight:800;color:var(--jaune)}
+.tscroll{overflow-x:auto}
+.src{font-size:13px;color:var(--muted)}
+.rule{display:flex;gap:12px;padding:12px 14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);margin-bottom:8px;font-size:15px}
+.rule b{flex:none;font-size:20px}
+.calc{padding:18px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.calc label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px}
+.calc input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(13,20,44,.7);color:var(--txt);font-family:inherit;font-size:16px;font-weight:700}
+.calcres{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:16px}
+.calcres div{padding:14px;border-radius:14px;background:rgba(123,89,245,.15);border:1px solid rgba(123,89,245,.35)}
+.calcres span{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.calcres strong{font-size:24px;font-weight:800}
+.calcwarn{margin-top:12px;font-size:14px;color:var(--jaune);font-weight:700}
+.search{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(13,20,44,.7);color:var(--txt);font-family:inherit;font-size:17px;margin:10px 0 16px}
+.res{padding:14px 16px;border-radius:14px;background:var(--glass);border:1px solid var(--line);margin-bottom:10px}
+.res h4{font-size:16px;font-weight:800;margin-bottom:4px}
+.res .lab{font-size:12px;font-weight:800;color:var(--lila);text-transform:uppercase;letter-spacing:.08em}
+.res .a{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
+.res .a b{display:block;margin-bottom:4px;color:var(--carotte)}
+mark{background:rgba(255,206,83,.35);color:#fff;border-radius:3px;padding:0 2px}
+
+/* Badge */
+.win{max-width:440px;text-align:center;padding:36px 26px;margin-top:8vh}
+.win .ico{font-size:76px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.win h2{margin-top:8px}
+.win p{color:var(--muted);margin:8px 0 20px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.6}}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.final{margin:0 auto 40px;max-width:760px;padding:26px;border-radius:22px;text-align:center;background:linear-gradient(135deg,rgba(255,113,49,.2),rgba(184,28,203,.2));border:1px solid rgba(255,206,83,.4)}
+.final h3{font-size:24px;font-weight:800}
+.final p{color:var(--muted);margin:6px 0 14px}
+.foot{text-align:center;color:var(--muted);font-size:13px;padding:0 0 30px}
+.foot button{color:var(--lila);font-weight:700;text-decoration:underline}
+.hidden{display:none!important}
+
+/* Gespreksgids */
+.layout{display:grid;grid-template-columns:280px 1fr;gap:26px;padding:26px 0 70px;align-items:start}
+@media(max-width:880px){.layout{grid-template-columns:1fr}.side{position:static!important;max-height:none!important}}
+.side{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow-y:auto;padding:16px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
+.side h4{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--lila);margin:14px 0 6px}
+.side h4:first-of-type{margin-top:4px}
+.qi{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;padding:7px 9px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.3}
+.qi:hover{background:rgba(255,255,255,.07);color:var(--txt)}
+.qi.on{background:rgba(123,89,245,.3);color:#fff}
+.qi b{flex:none;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.08);min-width:44px;text-align:center}
+.qi.done b{background:rgba(61,220,151,.22);color:var(--vert)}
+.sidebtn{display:block;width:100%;margin-top:14px;padding:10px;border-radius:12px;background:rgba(255,113,49,.18);border:1px solid rgba(255,113,49,.5);font-weight:800;font-size:14px}
+.phase{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--lila)}
+.qcard{border-radius:24px;background:var(--glass);border:1px solid var(--line);padding:26px}
+.qcard h2{font-size:clamp(22px,3vw,30px);font-weight:800;line-height:1.2;margin:8px 0 6px}
+.qcard .obj{color:var(--muted);margin-bottom:18px}
+.ans.sel{border-color:rgba(255,113,49,.7);background:rgba(255,113,49,.07)}
+.ans.sel>button::before{background:var(--carotte);border-color:var(--carotte)}
+.notes{width:100%;min-height:70px;margin-top:16px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(13,20,44,.6);color:var(--txt);font-family:inherit;font-size:15px;resize:vertical}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+.ghost{padding:13px 18px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font-weight:800;font-size:15px}
+.pill{display:inline-block;margin-left:8px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,113,49,.25);color:#FFB38F;vertical-align:middle}
+.sum{width:100%;border-collapse:collapse;font-size:14px}
+.sum td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+.sum td:first-child{width:38%;color:var(--muted);font-weight:700}
+.empty{color:var(--muted);font-style:italic}
+.side .switch button{white-space:nowrap;padding:9px 8px}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hbar">
+    <img class="logo" src="https://i.imgur.com/5Ao7FgV.png" alt="Shop My Influence" onclick="go(0)" onerror="this.outerHTML='<strong style=\'font-weight:800;cursor:pointer\' onclick=\'go(0)\'>Shop My Influence</strong>'">
+    <div class="htitle">Commerciële gespreksgids</div>
+    <div class="prog"><div class="pbar"><div class="pfill" id="pfill"></div></div><div class="ppct" id="ppct">0/18</div></div>
+    <button class="hbtn" onclick="openCall()">🔍 Zoeken</button>
+    <button class="hbtn" onclick="openTools()">Toolbox</button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<div class="overlay" id="tools"><div class="panel">
+  <button class="close" onclick="closeOv('tools')">✕</button>
+  <h2>Toolbox</h2>
+  <p class="src">Altijd beschikbaar, vóór, tijdens en na je afspraken.</p>
+  <div class="ptabs" id="ttabs"></div>
+  <div id="tbody"></div>
+</div></div>
+
+<div class="overlay" id="call"><div class="panel">
+  <button class="close" onclick="closeOv('call')">✕</button>
+  <h2>Een antwoord zoeken</h2>
+  <p class="src">Typ wat de prospect zegt: “te duur”, “affiliatenetwerk”, “al mijn eigen creators”…</p>
+  <input class="search" id="q" placeholder="Een antwoord zoeken…" oninput="doSearch()">
+  <div id="results"></div>
+</div></div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* =========================================================
+   INHOUD VAN HET GESPREK
+   ========================================================= */
+const LEVELS = [
+{
+  id:"l1", n:1, title:"Openen", badge:"De Opener", ico:"👋",
+  sub:"Begrijpen wie er tegenover je zit, en nagaan of het model kan werken.",
+  cards:[
+  {
+    id:"q1", tag:"V1", q:"Kent u Shop My Influence? Hoe heeft u over ons gehoord?",
+    obj:"Het ijs breken, een misvatting rechtzetten en de bron van het contact achterhalen.",
+    answers:[
+      {l:"Ja, ik ken jullie goed", r:`<div class="say">“Wat is u daarvan bijgebleven?”</div><p>Zet een eventuele misvatting recht (“het is een bureau”, “het is alleen voor grote merken”) en ga dan door naar V1 bis.</p>`},
+      {l:"Alleen van naam, of helemaal niet", r:`<p>Presentatie in 30 seconden:</p><div class="say">“Shop My Influence is sinds 2021 de Franse specialist in prestatiegerichte influencermarketing. Meer dan 500 merken vertrouwen al op ons. We brengen uw merk in contact met een netwerk van 5.000 geselecteerde creators, en u betaalt hen alleen voor resultaten: verkopen, kliks, downloads. U kunt alles zelf aansturen via ons platform, of het beheer aan ons team toevertrouwen. Voordat we verder gaan, wil ik graag uw uitdagingen begrijpen.”</div>`}
+    ],
+    tip:`<b>In alle gevallen:</b> noteer de bron in HubSpot (beurs, LinkedIn, aanbeveling, Google-zoekopdracht). Deze gegevens zijn direct nuttig voor marketing.`
+  },
+  {
+    id:"q1b", tag:"V1 bis", q:"Bent u al actief in Frankrijk?",
+    obj:"Het kruispunt van het gesprek: een merk dat al in Frankrijk verkoopt, of een buitenlands merk dat zich in Frankrijk wil vestigen.",
+    aiguillage:true,
+    answers:[
+      {l:"Ja, we verkopen al in Frankrijk", r:`<p>Standaardtraject. Ga door naar V2.</p>`, set:"fr"},
+      {l:"Nee, we willen ons in Frankrijk vestigen", r:`<p>Schakel over naar het traject “Buitenlands merk”, ondersteund door de <b>deck Inter</b>.</p><div class="say">“Je vestigen in Frankrijk is meer dan je website vertalen. Sinds de wet van juni 2023 is influencermarketing in Frankrijk streng gereguleerd. U moet betrouwbare Franse creators vinden, hen overtuigen om te praten over een merk dat ze nog niet kennen, en de eigen culturele codes respecteren. Wij bieden u drie dingen: een platform in het Engels, tools die al zijn afgestemd op de Franse markt, en een vaste contactpersoon die uw taal spreekt.”</div><p>Daarna V2 en V3 zoals gewoonlijk.</p>`, set:"inter"}
+    ],
+    tip:`<b>De keuze van het traject</b> verandert de weergave van de volgende kaarten: bij vragen met een variant verschijnt het antwoord voor buitenlandse merken bovenaan de kaart.`
+  },
+  {
+    id:"q2", tag:"V2", q:"Wat zijn uw commerciële doelstellingen voor de komende 6 maanden?",
+    obj:"Verkopen, nieuwe klanten werven, lancering, naamsbekendheid: de doelstelling bepaalt de rest van het gesprek.",
+    answers:[
+      {l:"Verkopen, omzet", r:`<p>Dit is de prioritaire doelgroep.</p><div class="say">“Dat is precies ons model. U betaalt alleen voor een daadwerkelijk gerealiseerde verkoop, en u volgt elke euro per creator en per product op uw dashboard.”</div>`},
+      {l:"Nieuwe klanten werven", r:`<div class="say">“Creators openen voor u community's die uw advertentiecampagnes niet bereiken. Met een eigen kortingscode per creator ziet u precies wie u nieuwe klanten oplevert.”</div>`},
+      {l:"Een product lanceren", r:`<div class="say">“Bij een lancering moet de creator het product eerst testen om het oprecht te kunnen aanbevelen. We combineren dan productverzending en commissies op de verkopen, met een uitlichting van uw merk bij ons netwerk op het moment van de lancering.”</div>`},
+      {l:"Alleen naamsbekendheid", r:`<p class="note"><b>Let op.</b></p><div class="say">“Naamsbekendheid is duur als je die niet meet. Wij meten haar op twee niveaus: de zichtbaarheid (bereik, mediawaarde) en de verkopen die ze oplevert. Zo weet u wat elke euro u opbrengt.”</div><p>Stuur aan op een begeleide hybride campagne.</p>`},
+      {l:"Geen duidelijke doelstelling", r:`<div class="say">“Wat zou 2027 tot een goed jaar voor uw merk maken?”</div><p>Herformuleer het antwoord daarna als doelstelling.</p>`}
+    ]
+  },
+  {
+    id:"q3", tag:"V3", q:"Verkoopt u online via uw eigen website? Wat is uw gemiddelde orderwaarde?",
+    obj:"Uitsluitingscriterium: zonder webshop en zonder verkoopmeting werkt het model niet.",
+    answers:[
+      {l:"Ja, gemiddelde orderwaarde boven € 60", r:`<p>Gekwalificeerde prospect.</p><div class="say">“De verkoopmeting is in een paar stappen ingericht, via een tag op uw orderbevestigingspagina of via kortingscodes.”</div>`},
+      {l:"Ja, maar gemiddelde orderwaarde onder € 30", r:`<div class="say">“Bij een lage orderwaarde motiveert de commissie alleen de creators minder. We kunnen een vergoeding per klik of een productverzending toevoegen om uw merk aantrekkelijker te maken binnen ons netwerk.”</div><p class="note">Tussen € 30 en € 60: kwalificeer per geval aan de hand van het commissiepercentage (V13).</p>`},
+      {l:"Ja, hoge gemiddelde orderwaarde", r:`<div class="say">“Dat is een echte troef. Een commissie op een hoge orderwaarde is zeer aantrekkelijk voor creators, die dan alle reden hebben om over u te praten.”</div>`},
+      {l:"Ja, maar onze website is technisch complex", r:`<div class="say">“Meten via kortingscodes werkt zonder enige technische integratie, zelfs als de koper nooit op een link heeft geklikt.”</div>`},
+      {l:"We hebben een app, of we zoeken leads", r:`<div class="say">“Dan vergoeden we per download of per ingevuld formulier. Het principe blijft hetzelfde: u betaalt voor een resultaat.”</div>`},
+      {l:"Geen webshop (alleen winkel of Amazon)", r:`<p>We wijzen beleefd af:</p><div class="say">“Ons model is gebaseerd op het meten van online verkopen. Op dit moment kunnen we u geen meetbare resultaten garanderen, en ik ben liever eerlijk tegen u. Zodra u uw webshop lanceert, praten we graag verder.”</div><p>In HubSpot: “niet gekwalificeerd”, opvolging na 6 maanden.</p>`}
+    ],
+    inter:`<p><b>Buitenlands merk:</b> de regel blijft hetzelfde. Een webshop die <b>naar Frankrijk levert</b> is onmisbaar.</p><div class="say">“Levert uw webshop al naar Frankrijk, met prijzen in euro?”</div><p>Zo niet, dan wijzen we beleefd af en volgen we op zodra de webshop klaar is.</p>`
+  }
+  ]
+},
+{
+  id:"l2", n:2, title:"Diagnosticeren", badge:"De Onderzoeker", ico:"🔍",
+  sub:"De volwassenheid van de prospect inschatten en verborgen bezwaren boven water halen.",
+  cards:[
+  {
+    id:"q4", tag:"V4", q:"Heeft u al campagnes met creators gedaan?",
+    obj:"Zo ja, vraag altijd door: “Welke resultaten heeft u behaald, en wat viel tegen?”",
+    answers:[
+      {l:"Nee, nog nooit", r:`<div class="say">“U begint op het juiste moment. Dit jaar zijn meer dan 3.000 merken gestart met influencermarketing die per verkoop wordt betaald, en veel andere hebben die stap nog niet gezet. Het voordeel voor een eerste stap: u betaalt alleen commissie op een gerealiseerde verkoop. U test dus zonder risico voor uw budget.”</div>`},
+      {l:"Ja, en ik was tevreden", r:`<div class="say">“Wat werkte het best?”</div><p>Daarna:</p><div class="say">“Onze rol is om deze losse successen om te zetten in een duurzaam programma, met ambassadeurs onder de creators die het hele jaar over u praten.”</div>`},
+      {l:"Ja, maar het was duur voor weinig verkopen", r:`<p class="note"><b>Het meest voorkomende bezwaar.</b></p><div class="say">“U betaalde een vast tarief zonder resultaatgarantie. Bij ons wordt de commissie alleen uitgekeerd op een gemeten verkoop. Gemiddeld levert € 1 commissie aan creators € 11 omzet op (Baromètre de l'Influence 2026).”</div>`},
+      {l:"Ja, maar de creators pasten niet bij mijn merk", r:`<div class="say">“Ons netwerk is geselecteerd, en u keurt zelf elke creator goed vóór elke samenwerking. U houdt de controle over uw imago.”</div>`},
+      {l:"Ja, maar ik kon de impact niet meten", r:`<p>Ga door naar het meten via trackinglink en kortingscode, uitgewerkt in V6.</p>`},
+      {l:"Ja, we doen alles zelf", r:`<div class="say">“Dat kost vaak veel tijd en is moeilijk te meten. Het platform brengt alles samen: creators zoeken, communicatie, verzendingen en verkoopmeting.”</div>`}
+    ]
+  },
+  {
+    id:"q4b", tag:"V5", q:"Wat zijn uw grootste uitdagingen bij het inzetten van creators?",
+    obj:"De prospect zijn belangrijkste probleem laten benoemen: dat rechtvaardigt straks het aanbevolen aanbod in V15.",
+    answers:[
+      {l:"De juiste creators vinden voor mijn merk", r:`<div class="say">“Dat is de grootste uitdaging. Ons netwerk telt 5.000 geselecteerde creators in Frankrijk, in meer dan 14 domeinen. U zoekt ze op thema, publiek en sociaal netwerk, u bekijkt hun statistieken, en u keurt zelf elk profiel goed.”</div><p class="note">Als de prospect hulp wil: wervingsondersteuning, vanaf € 1.000 excl. btw, met een selectie op maat.</p>`},
+      {l:"Nepvolgers, de betrouwbaarheid van het publiek", r:`<div class="say">“Elke creator wordt beoordeeld voordat hij tot het netwerk toetreedt: echtheid van het publiek, echte betrokkenheid, eerdere resultaten. En omdat u alleen per verkoop betaalt, kost een creator met een opgeblazen publiek u niets: hij verkoopt niet.”</div>`},
+      {l:"Tijd: contact opnemen, opvolgen, producten versturen", r:`<div class="say">“Dat is vaak de reden dat merken afhaken. Het platform brengt alles samen: zoeken, berichten, groepsberichten, productverzendingen en verkoopmeting. En als u echt geen tijd heeft, neemt ons team het van u over, van de selectie tot de evaluatie.”</div><p class="note">Ga dieper in met V10: hoeveel uur per week?</p>`},
+      {l:"Meten wat het echt oplevert", r:`<div class="say">“Met een trackinglink of een kortingscode per creator wordt elke verkoop toegewezen. U ziet in realtime de omzet, de kliks en de commissies, per creator, per product en per land. U weet precies wie verkoopt, en u kunt het intern aantonen.”</div>`},
+      {l:"De kosten: hoge en onvoorspelbare tarieven van creators", r:`<div class="say">“Dat is precies het voordeel van prestatiegericht werken: de commissie wordt alleen uitgekeerd op een gerealiseerde verkoop. Uw kosten volgen uw verkopen. We voegen alleen een vaste vergoeding toe voor bekendere creators, en alleen als u dat beslist.”</div>`},
+      {l:"Creators overtuigen om over mijn merk te praten", r:`<div class="say">“Creators kiezen merken die bij hen passen en waar ze goed aan verdienen. We spelen met drie hefbomen: een aantrekkelijke commissie, productverzending zodat ze kunnen testen, en een uitlichting van uw merk bij ons hele netwerk.”</div><p class="note">Uitlichting in de app: € 500 excl. btw.</p>`},
+      {l:"Ze langdurig binden, verder dan één actie", r:`<div class="say">“Dat is onze overtuiging: invloed koop je niet, die bouw je op. Met een privé-ambassadeursprogramma beheert u een groep trouwe creators die het hele jaar over u praten, en volgt u hun resultaten op lange termijn.”</div><p class="note">Passend abonnement: AMBASSADOR.</p>`},
+      {l:"Het wettelijk kader naleven", r:`<div class="say">“Sinds de Franse wet van juni 2023 zijn het merk en de creator samen verantwoordelijk voor de publicaties. In onze begeleide campagnes keuren we de content samen met u goed vóór publicatie, inclusief de verplichte vermeldingen.”</div>`},
+      {l:"Geen bijzondere uitdaging, alles gaat goed", r:`<div class="say">“Mooi zo. Wat zou u vandaag tegenhouden om twee keer zoveel te verkopen met creators?”</div><p>Het antwoord brengt vaak de echte uitdaging naar boven: tijd, budget of werving.</p>`}
+    ],
+    inter:`<p><b>Buitenlands merk:</b> de genoemde uitdagingen zijn vaak dezelfde, met drie extra moeilijkheden. De Franse creators niet kennen, de taal niet spreken, de culturele codes en de wet van juni 2023 niet beheersen.</p><div class="say">“Precies daarom bieden we u een vaste contactpersoon die uw taal spreekt. Hij selecteert samen met u de Franse creators, past uw boodschappen aan de codes van de markt aan en begeleidt de creators dagelijks, in het Frans.”</div>`,
+    tip:`<b>Noteer de belangrijkste uitdaging</b> in het notitieveld: die gebruikt u om het aanbevolen aanbod in V15 te onderbouwen (“U vertelde me dat uw grootste probleem … was”).`
+  },
+  {
+    id:"q5", tag:"V6", q:"Hoe meet u vandaag de rentabiliteit van uw influenceracties?",
+    obj:"De prospect laten overstappen van een logica van zichtbaarheid naar een logica van verkopen.",
+    answers:[
+      {l:"Ik meet het niet, of alleen via het bereik", r:`<div class="say">“Dat geldt voor de meeste merken. De markt verandert: we meten niet meer alleen hoe vaak content is bekeken, maar wat die heeft verkocht. Met een trackinglink of een kortingscode per creator ziet u elke verkoop, per creator en per product.”</div>`},
+      {l:"Met kortingscodes, handmatig bijgehouden", r:`<div class="say">“U heeft al de juiste aanpak. Wij automatiseren die: elke code is gekoppeld aan een creator en uw resultaten worden in realtime bijgewerkt.”</div>`},
+      {l:"Ik volg de omzet en de rentabiliteit nauwkeurig", r:`<p>Spreek zijn taal, met de referentiewaarde van zijn sector (Toolbox, tabblad “Referentiecijfers van de barometer”):</p><div class="say">“In uw sector levert € 1 commissie gemiddeld € X omzet op.”</div>`}
+    ],
+    tip:`<b>Let op:</b> deze verhouding is geen volledig rendement op investering, omdat gratis producten en vaste kosten niet zijn meegerekend. Presenteer haar altijd als “de omzet die € 1 commissie oplevert”.`
+  },
+  {
+    id:"q6", tag:"V7", q:"Kent u affiliate marketing?",
+    obj:"Nagaan of de prospect de basis kent, en een eventueel negatief beeld wegnemen.",
+    answers:[
+      {l:"Nee", r:`<div class="say">“Affiliate marketing is een samenwerking waarbij u alleen voor resultaten betaalt. Concreet werkt het in vier stappen.”</div>
+<ul><li><b>U bepaalt een commissie</b>, meestal een percentage van het verkoopbedrag. Het kan ook een vast bedrag per inschrijving of per download zijn.</li>
+<li><b>Elke partner krijgt een eigen trackinglink of kortingscode</b>.</li>
+<li><b>Wanneer een koper bestelt</b> via die link of met die code, wordt de verkoop automatisch aan de partner toegewezen.</li>
+<li><b>De partner ontvangt zijn commissie</b> op die verkoop. Geen verkoop, geen kosten.</li></ul>
+<p>Illustreer met een voorbeeld:</p><div class="say">“Een creator raadt uw crème van € 40 aan, met een commissie van 12%. 50 van haar volgers kopen hem: u realiseert € 2.000 omzet en betaalt € 240 commissie. Als niemand koopt, betaalt u niets.”</div>
+<p>Daarna het verschil met klassieke reclame:</p><div class="say">“Met een gesponsorde post betaalt u vooraf, zonder te weten wat die oplevert. Bij affiliate marketing is het omgekeerd: u betaalt na de verkoop, en u houdt grip op uw kosten per nieuwe klant.”</div>`},
+      {l:"Alleen van naam", r:`<p>Geef eerst de eenvoudige definitie:</p><div class="say">“U betaalt een partner een commissie op elke verkoop die hij u oplevert, gemeten via een eigen link of kortingscode. Geen verkoop, geen kosten.”</div>
+<p>Laat daarna zien hoe het model is geëvolueerd:</p><div class="say">“Lange tijd waren die partners vooral vergelijkingssites, dealsites of cashbacksites. Vandaag zijn het steeds vaker creators. In Frankrijk leverde affiliate marketing via creators in één jaar 3,6 miljoen verkopen en 376 miljoen euro omzet op (Baromètre de l'Influence 2026).”</div>
+<p>Als de prospect meer details wil, loop dan de vier stappen van het antwoord “Nee” door.</p>`},
+      {l:"“Hoe weten jullie dat een verkoop van de creator komt?”", r:`<div class="say">“Er zijn twee methoden, die we kunnen combineren. De trackinglink: als de koper op de link van de creator klikt, wordt de verkoop aan hem toegewezen als hij binnen de afgesproken periode bestelt. De kortingscode: die is gekoppeld aan één creator, dus de verkoop wordt aan hem toegewezen, zelfs als de koper nooit op een link heeft geklikt.”</div>
+<p>Als de prospect al een affiliateprogramma heeft:</p><div class="say">“We respecteren de instellingen van uw programma: onderscheid tussen bestaande en nieuwe klanten, toewijzingsperiode, enzovoort.”</div>`},
+      {l:"“En als de klant het product terugstuurt?”", r:`<div class="say">“Een geannuleerde of geretourneerde verkoop levert geen commissie op. U betaalt alleen voor verkopen die echt behouden blijven.”</div>`},
+      {l:"Ja, maar ik heb er een negatief beeld van (cashback, kortingscodes)", r:`<div class="say">“Dat begrijp ik. Cashback bereikt vooral kopers die al besloten hadden, en koppelt uw merk aan kortingen. Een creator doet het omgekeerde: hij test uw product, laat het zien en brengt het onder de aandacht van een community die u nog niet kende en die hem vertrouwt. Het is aanbevelingscontent, die simpelweg wordt vergoed zoals affiliate marketing.”</div>
+<p>Stel gerust over het imago:</p><div class="say">“U houdt de regie: u keurt elke creator goed, en een kortingscode is niet verplicht. We kunnen ook een cadeau of gratis verzending aanbieden in plaats van een korting.”</div>`},
+      {l:"Ja, ik heb al een affiliateprogramma", r:`<div class="say">“Perfect, dan kent u de logica al. Wij brengen wat deze programma's vaak missen: creators, die dagelijks worden geworven, geactiveerd en begeleid.”</div><p>Ga door naar V9, antwoord “Een affiliatenetwerk”.</p>`}
+    ]
+  },
+  {
+    id:"q7", tag:"V8", q:"Kent u prestatiegerichte influencermarketing?",
+    obj:"Het model presenteren als de combinatie van aanbeveling en vergoeding per verkoop.",
+    answers:[
+      {l:"Nee, of vaag", r:`<div class="say">“Het is de combinatie van beide: de aanbevelingskracht van een creator, en de vergoeding per verkoop van affiliate marketing. Eén cijfer illustreert het goed: 86% van de content waarin een merk wordt genoemd, is spontaan. Uw klanten praten waarschijnlijk al over u. Het idee is om die aanbeveling te organiseren en te belonen.”</div>`},
+      {l:"“Creators werken niet alleen voor commissie”", r:`<div class="say">“U heeft gelijk, en daarom beperken we ons niet tot commissie. Afhankelijk van de aantrekkelijkheid van uw merk voegen we productverzending, een vergoeding per klik of een vaste vergoeding voor grotere creators toe. De barometer bevestigt het: de best presterende campagnes combineren deze hefbomen.”</div>`},
+      {l:"“Mijn product is er niet geschikt voor”", r:`<p>Noem de referentiewaarde van zijn sector (Toolbox). Als de sector er niet bij staat:</p><div class="say">“Wie zijn uw meest trouwe klanten? Dat zijn de mensen die we bij creators terug willen vinden.”</div>`}
+    ],
+    tip:`<b>Geloofwaardigheidsargument, hier te plaatsen:</b> “Wij schrijven deze barometer mee met de CPA en de UMICC. Onze CEO, Grégory Bocquenet, tekent het hoofdstuk over affiliate marketing.”`
+  },
+  {
+    id:"q8", tag:"V9", q:"Werkt u al met een affiliateplatform of een influencerdienstverlener?",
+    obj:"De concurrentie en bestaande partners in kaart brengen, zonder ze ooit te bekritiseren.",
+    answers:[
+      {l:"Op dit moment niets", r:`<p>Ga door naar fase 3.</p>`},
+      {l:"Een influencerdienstverlener, tegen een vast bedrag", r:`<div class="say">“We vragen u niet om daarmee te stoppen. Een campagne tegen een vast bedrag dient uw piekmomenten; daarnaast bouwen wij een programma dat het hele jaar verkoopt en alleen op resultaat wordt betaald.”</div>`},
+      {l:"Een affiliatenetwerk (Awin, Effinity…)", r:`<div class="say">“Perfect, we werken samen met affiliatenetwerken. We stellen een driegesprek voor, met u en uw netwerk, om de komst van onze creators in uw programma te organiseren.”</div><p>Als het netwerk talmt:</p><div class="say">“Uw verzoek weegt zwaarder dan het onze. Kunt u hen laten weten dat u met ons wilt samenwerken?”</div><p class="note"><b>Actie:</b> vraag vóór het einde van het gesprek de naam van de contactpersoon bij het netwerk.</p>`},
+      {l:"Een concurrerend platform voor prestatiegerichte influencermarketing", r:`<div class="say">“Wat bevalt u, en wat mist u?”</div><p>Benadruk daarna drie verschillen:</p><ul><li>een Frans team dat u begeleidt;</li><li>een geselecteerd netwerk, waarvan u de profielen goedkeurt;</li><li>de keuze tussen zelf beheren of begeleid worden.</li></ul>`}
+    ],
+    tip:`<b>Gouden regel:</b> we bekritiseren nooit een concurrent bij naam. Sommigen, zoals Effinity, zijn ook partner van de barometer.`
+  }
+  ]
+},
+{
+  id:"l3", n:3, title:"Behoeften begrijpen", badge:"De Adviseur", ico:"🧭",
+  sub:"De middelen van de prospect inschatten om hem richting zelfstandigheid of begeleiding te sturen.",
+  cards:[
+  {
+    id:"q9", tag:"V10", q:"Wie houdt zich bij u bezig met influencermarketing, en hoeveel tijd kan diegene eraan besteden?",
+    obj:"Doorvragen: “Concreet, hoeveel uur per week?” Onder de 2 uur: adviseer begeleiding.",
+    answers:[
+      {l:"Een vaste persoon, met tijd", r:`<p>Zelfstandig profiel.</p><div class="say">“Het platform bespaart hem kostbare tijd: creators zoeken, communicatie, verzendingen en verkoopmeting op één plek.”</div><p>Stuur aan op een abonnement (STARTER, AMBASSADOR of CONQUEST).</p>`},
+      {l:"Iemand, maar met weinig tijd", r:`<p>Gemengd profiel.</p><div class="say">“In dat geval combineren we beide. Uw programma draait continu op het platform, en ons team neemt het over tijdens uw piekmomenten.”</div>`},
+      {l:"Niemand", r:`<div class="say">“Dat is precies onze rol. Een vast team neemt alles voor zijn rekening: creators zoeken, publicaties opvolgen, verkoopevaluatie.”</div><p>Stuur aan op een begeleide campagne.</p>`},
+      {l:"Een extern bureau", r:`<p>Gebruik het antwoord van V9 (dienstverlener tegen een vast bedrag).</p>`}
+    ]
+  },
+  {
+    id:"q10", tag:"V11", q:"Denkt u uw campagnes zelfstandig te kunnen beheren?",
+    obj:"Nagaan of zelfstandigheid realistisch is, om te voorkomen dat een klant na 3 maanden afhaakt.",
+    answers:[
+      {l:"Ja", r:`<p>Controleer eerst:</p><div class="say">“Wie gaat de creators antwoorden, en binnen welke termijn?”</div><p>Daarna:</p><div class="say">“Perfect. We helpen u bij de start, en het supportteam blijft beschikbaar.”</div><p class="note">Stel een nieuwe gebruiker de onboardingondersteuning voor (vanaf € 750 excl. btw).</p>`},
+      {l:"Nee, ik besteed het liever uit", r:`<p>Begeleide campagne: productverzending, deals of hybride, afhankelijk van de doelstelling uit V2.</p>`},
+      {l:"Ik weet het niet", r:`<div class="say">“Laten we beginnen met een eerste begeleide campagne. U ziet hoe we werken, en daarna neemt u het op het platform over wanneer u wilt.”</div><p class="note">Dit is de veiligste weg: de klant ontdekt de waarde van de begeleiding en houdt daarna het abonnement.</p>`},
+      {l:"“Zijn jullie een bureau?”", r:`<div class="say">“Wij zijn een platform, met een team van experts. De technologie stelt u in staat om aan te sturen en te meten. Het team begeleidt u wanneer u dat nodig heeft. U kiest het niveau dat bij u past.”</div>`}
+    ]
+  },
+  {
+    id:"q11", tag:"V12", q:"Naar welke creatorprofielen bent u op zoek, en heeft u hulp nodig om ze te vinden?",
+    obj:"Adviseren over de omvang van de creators, en geruststellen over de betrouwbaarheid van het netwerk.",
+    answers:[
+      {l:"Ik weet wat ik wil, maar niet waar ik ze vind", r:`<div class="say">“Ons netwerk telt 5.000 geselecteerde creators in meer dan 14 domeinen. U zoekt ze op thema, publiek en sociaal netwerk, en u keurt elk profiel goed.”</div>`},
+      {l:"Ik weet niet welk profiel ik moet kiezen", r:`<div class="say">“Om te verkopen zijn kleine en middelgrote creators vaak het meest effectief. Creators met 10.000 tot 50.000 volgers halen gemiddeld 5% betrokkenheid, meer dan het dubbele van profielen met meer dan een miljoen. Bij affiliate marketing komen bijna 8 op de 10 publicaties van creators met minder dan 250.000 volgers. Grote profielen houden we voor een lancering of een piekmoment.”</div>`},
+      {l:"Ik wil zeer bekende creators", r:`<div class="say">“Dat kan, in een hybride campagne. Deze profielen werken niet alleen voor commissie: we voegen een vaste vergoeding toe. Ze dienen uw naamsbekendheid, en we meten ook de verkopen die ze opleveren.”</div>`},
+      {l:"Ik heb al mijn eigen creators", r:`<div class="say">“Dat raden we zelfs aan. U haalt ze naar het platform, u volgt hun verkopen op één plek, en wij vullen aan met ons netwerk. Als u wilt, regelt ons team hun komst voor u.”</div><p class="note">Wervingsondersteuning: vanaf € 1.000 excl. btw.</p>`},
+      {l:"Ik ben bang voor nepvolgers", r:`<div class="say">“Elke creator in het netwerk wordt beoordeeld voordat hij toetreedt: echtheid van het publiek, echte betrokkenheid, eerdere resultaten. U ziet zijn statistieken, en u keurt zelf goed.”</div>`}
+    ],
+    inter:`<p><b>Buitenlands merk:</b> de uitdaging is om <b>Franse</b> creators te vinden zonder de markt te kennen.</p><div class="say">“Uw vaste contactpersoon selecteert samen met u de creators die bij uw merk passen, past uw briefing en uw boodschappen aan de Franse codes aan, en begeleidt de creators daarna dagelijks, in het Frans.”</div><p>Te noemen tools: Discover en Insights (inbegrepen in AMBASSADOR) om Franse creators te vinden en door te lichten.</p>`
+  }
+  ]
+},
+{
+  id:"l4", n:4, title:"Afbakenen", badge:"De Strateeg", ico:"♟️",
+  sub:"Commissie, budget, beslissers en planning bespreken.",
+  cards:[
+  {
+    id:"q12", tag:"V13", q:"Welk commissiepercentage bent u bereid af te dragen per verkoop, en kunt u producten aan creators geven?",
+    obj:"In een model met kosten per acquisitie bespreek je zo het budget, zonder het frontaal te vragen.",
+    answers:[
+      {l:"Hoe werkt de commissie?", r:`<div class="say">“U bepaalt een commissie op elke verkoop. Shop My Influence houdt daar 30% van, de creator ontvangt de rest. Voorbeeld: bij een order van € 80 met een commissie van 10% betaalt u € 8, waarvan € 5,60 voor de creator. U betaalt niets extra.”</div>`},
+      {l:"Een percentage rond het sectorgemiddelde", r:`<div class="say">“Dat ligt in het marktgemiddelde, de creators zullen er tevreden mee zijn.”</div>`},
+      {l:"Een percentage onder het gemiddelde", r:`<div class="say">“Creators kiezen de merken waar ze het best aan verdienen. In uw sector ligt het gemiddelde op X%. We kunnen de eerste 3 maanden met een hoger percentage starten om de juiste profielen aan te trekken, en het daarna bijstellen op basis van de resultaten. U kunt ook compenseren met productverzending of een vergoeding per klik.”</div>`},
+      {l:"Een percentage onder 5%", r:`<div class="say">“Onder 5% hebben creators weinig reden om over u te praten. Ik stel voor om te vergelijken met de merken uit uw sector die al op ons platform staan. Bij onze volgende afspraak laat ik u zien wat het best werkt.”</div><p class="note">De sectorbenchmark wordt de aanleiding voor de tweede afspraak.</p>`},
+      {l:"Ik weet het niet", r:`<p>Reken het samen live uit (Toolbox, tabblad “Commissieberekening”):</p><div class="say">“Wat is uw gemiddelde orderwaarde, en hoeveel bent u bereid te betalen om een nieuwe klant te winnen?”</div>`},
+      {l:"Gratis producten: ja", r:`<div class="say">“Om een product oprecht aan te bevelen, moet een creator het eerst hebben uitgeprobeerd.”</div><p>Een campagne met productverzending wordt mogelijk.</p>`},
+      {l:"Gratis producten: nee, of het product is te duur", r:`<div class="say">“We compenseren met een aantrekkelijkere commissie of een vergoeding per klik. Bij een duur product kunnen we er ook een uitlenen, of de verzending beperken tot een paar goedgekozen creators.”</div>`},
+      {l:"“Wat kost het in totaal?”", r:`<div class="say">“Uw kosten bestaan uit twee delen. Een vast abonnement zonder verplichting, vanaf € 99 excl. btw per maand. En commissies, die alleen worden uitgekeerd als er een verkoop plaatsvindt. U financiert dus geen onzekere resultaten.”</div>`},
+      {l:"“Het is te duur” (begeleiding)", r:`<div class="say">“Laten we het vergelijken met wat het u intern zou kosten: 10 creators zoeken, benaderen, opvolgen en begeleiden is meerdere weken werk. Hier neemt het team dat over, de publicaties zijn gegarandeerd, en u keurt de profielen goed.”</div>`}
+    ],
+    inter:`<p><b>Buitenlands merk:</b> voeg het argument van het wettelijk kader toe.</p><div class="say">“Sinds de wet van juni 2023 is influencermarketing in Frankrijk streng gereguleerd: verplichte vermeldingen, verboden producten, gedeelde verantwoordelijkheid van merk en creator. Uw vaste contactpersoon zorgt ervoor dat u aan de regels voldoet.”</div>`
+  },
+  {
+    id:"q13", tag:"V14", q:"Wie neemt bij u de beslissing, en wanneer wilt u de campagne starten?",
+    obj:"De beslissers identificeren en een planning vastleggen op basis van de piekmomenten van de prospect.",
+    answers:[
+      {l:"Ik beslis alleen", r:`<p>Ga door naar fase 5.</p>`},
+      {l:"De beslissing wordt met meerdere mensen genomen", r:`<div class="say">“Wat zal voor hen het belangrijkst zijn?”</div><p>Daarna:</p><div class="say">“Ik maak een samenvatting met cijfers voor u, afgestemd op hun vragen. Ik kan die ook samen met u presenteren.”</div><p class="note"><b>Actie:</b> vraag naar de naam en functie van de beslissers.</p>`},
+      {l:"Niet binnen enkele maanden", r:`<p>Ga uit van hun volgende piekmoment en reken terug:</p><div class="say">“Reken op ongeveer 6 weken tussen de start en de eerste publicaties: instellingen, selectie van creators, productverzending. Om klaar te zijn voor [piekmoment] zouden we op [datum] moeten starten.”</div>`},
+      {l:"Zo snel mogelijk", r:`<p>Fase 5, direct naar het voorstel.</p>`},
+      {l:"“Ik moet erover nadenken”", r:`<div class="say">“Natuurlijk. Zodat ik u de juiste informatie stuur: waar twijfelt u nog over?”</div><p>Het antwoord onthult het echte bezwaar: ga terug naar de betreffende vraag.</p>`}
+    ],
+    inter:`<p><b>Buitenlands merk:</b> gebruik de methode van de eerste 90 dagen uit de deck Inter.</p><ul><li><b>Week 1 en 2:</b> startgesprek, analyse van het merk en de concurrenten in Frankrijk, instellingen.</li><li><b>Week 3 tot 6:</b> selectie en goedkeuring van de creators, productverzending, eerste publicaties.</li><li><b>Week 7 tot 12:</b> opschalen, bijsturen, evaluatie na 90 dagen.</li></ul>`
+  }
+  ]
+},
+{
+  id:"l5", n:5, title:"Afsluiten", badge:"De Onderhandelaar", ico:"🤝",
+  sub:"Het juiste aanbod aanbevelen, de vraag naar een proefperiode behandelen en de volgende afspraak vastleggen.",
+  cards:[
+  {
+    id:"q14", tag:"V15", q:"Het passende aanbod presenteren",
+    obj:"“Op basis van wat u mij heeft verteld, is dit het aanbod dat bij u past.”",
+    intro:`<b>Drie regels:</b><br>1. Herformuleer voordat je voorstelt: “Als ik het samenvat: u zoekt [doelstelling], u heeft [middelen] en u wilt [profielen].”<br>2. Beveel één aanbod aan, maximaal twee. De hele catalogus presenteren stelt de beslissing uit.<br>3. Onderbouw met de antwoorden van de prospect, niet met functionaliteiten. Het keuzeschema staat in de Toolbox.`,
+    answers:[
+      {l:"De prospect stemt in", r:`<p>Ga door naar V16 of V17, afhankelijk van zijn volwassenheid.</p>`},
+      {l:"Hij twijfelt tussen twee aanbiedingen", r:`<div class="say">“Begin met de eenvoudigste. Zonder verplichting kunt u op elk moment overstappen naar het hogere aanbod.”</div>`},
+      {l:"Hij vindt het aanbod te duur", r:`<p>Gebruik het antwoord van V13: een vast bedrag zonder verplichting, en commissies die alleen bij een verkoop worden uitgekeerd.</p><p class="note"><b>Nooit een kortingsprijs bij de eerste afspraak.</b></p>`}
+    ],
+    inter:`<p><b>Buitenlands merk:</b></p><ul><li><b>AMBASSADOR</b> (€ 299 excl. btw per maand), gepresenteerd als het aanbevolen aanbod voor Frankrijk;</li><li>het <b>vestigingspakket</b>: bekendheid opbouwen (€ 500 excl. btw), het platform leren gebruiken (vanaf € 750 excl. btw), de eerste creators werven (vanaf € 1.000 excl. btw);</li><li>het slotargument: de methode van de eerste 90 dagen, met een evaluatie na 90 dagen.</li></ul>`
+  },
+  {
+    id:"q15", tag:"V16", q:"Bent u geïnteresseerd in een proefperiode?",
+    obj:"Er is geen gratis proefperiode: de vraag wordt een test van betrokkenheid.",
+    answers:[
+      {l:"De prospect is overtuigd", r:`<div class="say">“Onze abonnementen zijn zonder verplichting, dat is de beste proefperiode: u start, u meet, en u blijft als het werkt.”</div><p>Ga door naar de ondertekening of de startafspraak.</p>`},
+      {l:"Hij vraagt om een gratis proefperiode", r:`<div class="say">“Die bieden we niet aan. Het abonnement is zonder verplichting, dus u behoudt alle vrijheid.”</div>`},
+      {l:"Hij twijfelt", r:`<p>We noemen het gebaar, zonder het ooit toe te zeggen:</p><div class="say">“Dat begrijp ik. Er zijn mogelijkheden om een eerste stap te vergemakkelijken. Ik kan me vandaag niet vastleggen, maar we kunnen het bespreken tijdens ons volgende gesprek.”</div>`}
+    ],
+    tip:`<b>Strikte regel:</b> de gratis STARTER-maand wordt nooit bij de eerste afspraak toegezegd. Hij wordt alleen genoemd en dient als reden voor de tweede afspraak.`
+  },
+  {
+    id:"q16", tag:"V17", q:"Kunnen we een volgende afspraak plannen?",
+    obj:"Altijd twee tijdstippen, binnen 10 dagen: “Dinsdag 10.00 uur of donderdag 14.00 uur, wat schikt u het best?”",
+    answers:[
+      {l:"De prospect gaat akkoord", r:`<p>Geef de tweede afspraak een duidelijk doel:</p><ul><li>demonstratie van het platform;</li><li>benchmark van de merken uit de sector;</li><li>presentatie aan de beslissers (V14);</li><li>bevestiging van het commerciële gebaar voor een twijfelaar.</li></ul>`},
+      {l:"Hij weigert een datum vast te leggen", r:`<div class="say">“Geen probleem. Ik stuur u vandaag een samenvatting, en ik bel u op [datum] voor uw reactie. Is dat goed?”</div>`}
+    ],
+    inter:`<p><b>Buitenlands merk:</b> stuur de <b>deck Inter</b> mee met de samenvatting, en stel de tweede afspraak voor met de vaste contactpersoon die de taal van de prospect spreekt.</p>`,
+    tip:`<b>Na het gesprek, altijd:</b> samenvatting per e-mail op dezelfde dag, met de passende deck (algemeen of Inter), en alles in HubSpot: bron, doelstelling, beoogd aanbod, beslissers, datum van opvolging.`
+  }
+  ]
+}
+];
+
+/* =========================================================
+   TOOLBOX
+   ========================================================= */
+const TOOLS = [
+ {t:"Referentiecijfers van de barometer", h:`
+  <p class="src">Bron: Baromètre de l'Influence CPA × UMICC, november 2026 (april 2025 tot maart 2026).</p>
+  <div class="tscroll"><table>
+  <tr><th>Sector</th><th>Omzet per € 1 commissie</th><th>Gemiddelde orderwaarde</th><th>Gemiddelde commissie voor de creator</th></tr>
+  <tr><td>Mode</td><td>€ 11</td><td>€ 75</td><td>9%</td></tr>
+  <tr><td>Beauty, gezondheid</td><td>€ 8</td><td>€ 86</td><td>12%</td></tr>
+  <tr><td>Wonen, interieur</td><td>€ 17</td><td>€ 148</td><td>6%</td></tr>
+  <tr><td>Reizen</td><td>€ 17</td><td>€ 263</td><td>6%</td></tr>
+  <tr><td>High-tech</td><td>€ 8</td><td>€ 176</td><td>12%</td></tr>
+  <tr><td>Sport</td><td>€ 9</td><td>€ 87</td><td>11%</td></tr>
+  <tr><td>Voeding</td><td>€ 7</td><td>€ 80</td><td>15%</td></tr>
+  <tr><td>Vrije tijd, cultuur</td><td>€ 20</td><td>€ 59</td><td>5%</td></tr>
+  <tr><td>Auto</td><td>€ 37</td><td>€ 209</td><td>3%</td></tr>
+  <tr class="tot"><td>Gemiddeld</td><td>€ 11</td><td></td><td></td></tr>
+  </table></div>
+  <div class="tip"><b>Zeg het letterlijk zo:</b> deze verhouding is geen volledig rendement op investering. Gratis producten en vaste kosten zijn niet meegerekend.</div>
+  <h3 style="margin:18px 0 8px;font-size:17px">Kerncijfers om te noemen</h3>
+  <div class="rule"><b>📈</b><span>Dit jaar zijn meer dan 3.000 merken gestart met affiliate marketing via creators.</span></div>
+  <div class="rule"><b>💬</b><span>86% van de content waarin een merk wordt genoemd, is spontaan.</span></div>
+  <div class="rule"><b>🎯</b><span>Creators met 10.000 tot 50.000 volgers halen gemiddeld 5% betrokkenheid.</span></div>
+  <div class="rule"><b>👥</b><span>Bijna 8 op de 10 affiliatepublicaties komen van creators met minder dan 250.000 volgers.</span></div>`},
+ {t:"Ons aanbod", h:`
+  <h3 style="margin:4px 0 6px;font-size:17px">Platformabonnementen</h3>
+  <p class="src">Zonder verplichting, 20% korting bij jaarlijkse betaling. Commissie Shop My Influence: 30%, ingehouden op de commissie van de creator.</p>
+  <div class="tscroll"><table>
+  <tr><th>Aanbod</th><th>Prijs</th><th>Voor wie</th></tr>
+  <tr><td><b>STARTER</b></td><td>€ 99 excl. btw per maand</td><td>Beginnen, testen, leren. 10 creators benaderen per maand.</td></tr>
+  <tr><td><b>AMBASSADOR</b></td><td>€ 299 excl. btw per maand</td><td>Een groep trouwe creators beheren: Discover, Insights, campagnes met productverzending, berichten, 25 creators per maand. Aanbevolen voor buitenlandse merken.</td></tr>
+  <tr><td><b>CONQUEST</b></td><td>€ 499 excl. btw per maand</td><td>Experts: onbeperkt zoeken, toegang tot de gemaakte content, 50 creators per maand, premium support.</td></tr>
+  </table></div>
+  <h3 style="margin:16px 0 6px;font-size:17px">Startondersteuning</h3>
+  <div class="tscroll"><table>
+  <tr><th>Ondersteuning</th><th>Prijs</th><th>Inhoud</th></tr>
+  <tr><td>Uitlichting in de app</td><td>€ 500 excl. btw</td><td>Startpagina van de app, melding aan het hele netwerk, Instagram-story, eigen inspiratiepagina.</td></tr>
+  <tr><td>Onboarding</td><td>vanaf € 750 excl. btw</td><td>Uitgebreide demonstratie, daarna 4 weken lang een wekelijkse opvolging van 15 minuten.</td></tr>
+  <tr><td>Werving</td><td>vanaf € 1.000 excl. btw</td><td>Selectie op maat, integratie van de bestaande creators van het merk, best practices.</td></tr>
+  </table></div>
+  <h3 style="margin:16px 0 6px;font-size:17px">Begeleide campagnes</h3>
+  <div class="tscroll"><table>
+  <tr><th>Campagne</th><th>Prijs</th><th>Voor wie</th></tr>
+  <tr><td>Productverzending (gifting)</td><td>honorarium vanaf € 2.000</td><td>Authenticiteit en rentabiliteit, kleine en middelgrote creators, minimaal 10 creators.</td></tr>
+  <tr><td>Deals</td><td>vanaf € 1.000 excl. btw</td><td>Merken met een promotiecultuur, piekmomenten. Minimaal 5 creators.</td></tr>
+  <tr><td>Hybride</td><td>vanaf € 5.000 excl. btw, creators inbegrepen</td><td>Imago en verkopen, middelgrote en grote creators, minimaal 10 creators.</td></tr>
+  </table></div>`},
+ {t:"Keuzeschema", h:`
+  <p class="src">Om V15 voor te bereiden op basis van de antwoorden uit fase 1 tot 4.</p>
+  <div class="tscroll"><table>
+  <tr><th>Profiel van de prospect</th><th>Aanbevolen aanbod</th></tr>
+  <tr><td>Begint en wil op kleine schaal testen</td><td>STARTER</td></tr>
+  <tr><td>Zelfstandig, wil een groep trouwe creators beheren</td><td>AMBASSADOR</td></tr>
+  <tr><td>Expert, veel campagnes, wil de content hergebruiken</td><td>CONQUEST</td></tr>
+  <tr><td>Buitenlands merk dat zich in Frankrijk vestigt</td><td>AMBASSADOR en vestigingspakket</td></tr>
+  <tr><td>Merk dat weinig bekend is bij creators, of in lanceringsfase</td><td>Uitlichting toevoegen (€ 500 excl. btw)</td></tr>
+  <tr><td>Zelfstandig, maar nieuw met de tool</td><td>Onboarding toevoegen (vanaf € 750 excl. btw)</td></tr>
+  <tr><td>Heeft al creators, of wil een selectie op maat</td><td>Werving toevoegen (vanaf € 1.000 excl. btw)</td></tr>
+  <tr><td>Minder dan 2 uur per week, doel verkopen en content</td><td>Campagne met productverzending</td></tr>
+  <tr><td>Promotiecultuur, of piekmoment</td><td>Dealscampagne</td></tr>
+  <tr><td>Doel imago en verkopen, bekendere creators</td><td>Hybride campagne</td></tr>
+  </table></div>`},
+ {t:"Commissieberekening", h:`
+  <div class="calc">
+   <p class="src">Samen met de prospect live uit te rekenen.</p>
+   <label for="cp">Gemiddelde orderwaarde (€)</label><input id="cp" type="number" value="80" min="0" oninput="calc()">
+   <label for="cc">Door het merk voorgestelde commissie (%)</label><input id="cc" type="number" value="10" min="0" step="0.5" oninput="calc()">
+   <div class="calcres">
+    <div><span>Het merk betaalt per verkoop</span><strong id="r1">€ 8,00</strong></div>
+    <div><span>De creator ontvangt (70%)</span><strong id="r2">€ 5,60</strong></div>
+    <div><span>Shop My Influence (30%)</span><strong id="r3">€ 2,40</strong></div>
+   </div>
+   <div class="calcwarn" id="cw"></div>
+  </div>`},
+ {t:"Gouden regels", h:`
+  <div class="rule"><b>1</b><span>Presenteer in 30 seconden, en luister daarna. Het budget komt na de behoeften.</span></div>
+  <div class="rule"><b>2</b><span>Op elke gesloten vraag volgt een open vervolgvraag: “hoe”, “wat”.</span></div>
+  <div class="rule"><b>3</b><span>Zeg nooit “bureau”: spreek over platform, team en begeleiding.</span></div>
+  <div class="rule"><b>4</b><span>Bekritiseer nooit een concurrent bij naam.</span></div>
+  <div class="rule"><b>5</b><span>Eén aanbevolen aanbod, maximaal twee, onderbouwd met de woorden van de prospect.</span></div>
+  <div class="rule"><b>6</b><span>Nooit een kortingsprijs bij de eerste afspraak. De gratis STARTER-maand wordt alleen genoemd, en pas bij de tweede afspraak bevestigd.</span></div>
+  <div class="rule"><b>7</b><span>Stel voor de volgende afspraak altijd twee tijdstippen voor, binnen 10 dagen.</span></div>
+  <div class="rule"><b>8</b><span>Samenvatting en passende deck op dezelfde dag, HubSpot bijgewerkt.</span></div>`}
+];
+
+/* =========================================================
+   GESPREKSGIDS: vrije navigatie, geen blokkades
+   ========================================================= */
+/* Adres van het salesteam dat de samenvattingen ontvangt: pas het hier aan indien nodig */
+const EQUIPE_EMAIL="sales@shopmyinfluence.fr";
+const KEY="smi-guide-entretien-v2-nl";
+let S={i:0,sel:{},notes:{},parcours:"fr",showInter:{},info:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(S,s)}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const ALL=LEVELS.flatMap(l=>l.cards.map(c=>Object.assign(c,{lv:l})));
+const N=ALL.length; // de samenvatting is stap N
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+function progress(){
+  const n=ALL.filter(c=>S.sel[c.id]!==undefined).length;
+  document.getElementById("pfill").style.width=(n/N*100)+"%";
+  document.getElementById("ppct").textContent=n+"/"+N;
+}
+function side(){
+  return `<aside class="side">
+   <div class="switch" style="margin:0 0 6px;display:flex">
+    <button style="flex:1" class="${S.parcours!=="inter"?"on":""}" onclick="setParcours('fr')">🇫🇷 Frankrijk</button>
+    <button style="flex:1" class="${S.parcours==="inter"?"on":""}" onclick="setParcours('inter')">🌍 Buitenland</button>
+   </div>
+   ${LEVELS.map(l=>`<h4>${l.n}. ${l.title}</h4>${l.cards.map(c=>{const k=ALL.indexOf(c);return `<button class="qi ${k===S.i?"on":""} ${S.sel[c.id]!==undefined?"done":""}" onclick="go(${k})"><b>${S.sel[c.id]!==undefined?"✓ ":""}${c.tag}</b><span>${c.q}</span></button>`}).join("")}`).join("")}
+   <h4>Einde</h4><button class="qi ${S.i===N?"on":""}" onclick="go(${N})"><b>📋</b><span>Samenvatting van het gesprek</span></button>
+   <button class="sidebtn" onclick="newInterview()">＋ Nieuw gesprek</button>
+  </aside>`;
+}
+function go(k){S.i=Math.max(0,Math.min(N,k));save();render();window.scrollTo({top:0,behavior:"smooth"})}
+function render(){
+  const app=document.getElementById("app");
+  app.innerHTML=`<div class="wrap layout">${side()}<section id="main">${S.i===N?summary():question(ALL[S.i])}</section></div>`;
+  progress();
+}
+function question(c){
+  const k=ALL.indexOf(c), sel=S.sel[c.id];
+  const inter=c.inter&&(S.parcours==="inter"||S.showInter[c.id]);
+  let h=`<div class="qcard">
+   <span class="phase">Fase ${c.lv.n} · ${c.lv.title}</span>${S.parcours==="inter"?`<span class="pill">Traject buitenlands merk</span>`:""}
+   <h2><span class="tag" style="vertical-align:middle;margin-right:8px">${c.tag}</span>${c.q}</h2>
+   <p class="obj">${c.obj}</p>`;
+  if(c.inter){
+    if(inter){h+=`<div class="inter">${c.inter}</div>`;if(S.parcours!=="inter")h+=`<button class="retry" onclick="toggleInter('${c.id}')">Variant buitenlands merk verbergen</button>`;h+=`<div style="height:16px"></div>`}
+    else h+=`<div class="ctabs"><button onclick="toggleInter('${c.id}')">🌍 Variant buitenlands merk bekijken</button></div>`;
+  }
+  if(c.intro)h+=`<div class="intro">${c.intro}</div>`;
+  h+=`<p class="hint">Wat antwoordt de prospect? Klik op zijn antwoord.</p>`;
+  h+=c.answers.map((a,i)=>{
+    const on=sel===i;
+    let extra="";
+    if(on&&a.set&&a.set!==S.parcours)extra=`<button class="choose" onclick="setParcours('${a.set}')">${a.set==="inter"?"Overschakelen naar traject buitenlands merk":"Terug naar het standaardtraject"}</button>`;
+    return `<div class="ans ${on?"open sel":""}"><button onclick="pick('${c.id}',${i})">${a.l.startsWith("“")?a.l:`<em>“</em>${a.l}<em>”</em>`}</button><div class="reply">${a.r}${extra}</div></div>`;
+  }).join("");
+  if(c.tip)h+=`<div class="tip">${c.tip}</div>`;
+  h+=`<textarea class="notes" placeholder="Notities bij het antwoord van de prospect (worden opgenomen in de samenvatting)" oninput="note('${c.id}',this.value)">${esc(S.notes[c.id]||"")}</textarea>`;
+  h+=`<div class="nav"><button class="ghost" ${k===0?"disabled style='opacity:.4'":""} onclick="go(${k-1})">← Vorige vraag</button>
+      <button class="big" onclick="go(${k+1})">${k===N-1?"Naar de samenvatting →":"Volgende vraag →"}</button></div></div>`;
+  return h;
+}
+function pick(id,i){
+  S.sel[id]=S.sel[id]===i?undefined:i;
+  const a=ALL.find(c=>c.id===id).answers[i];
+  if(S.sel[id]===i&&a.set)S.parcours=a.set;
+  save();render();
+}
+function note(id,v){S.notes[id]=v;save()}
+function toggleInter(id){S.showInter[id]=!S.showInter[id];save();render()}
+function setParcours(p){S.parcours=p;save();render()}
+function newInterview(){if(confirm("Een nieuw gesprek starten? De antwoorden en notities van het huidige gesprek worden gewist.")){const com=(S.info||{}).commercial||"";S={i:0,sel:{},notes:{},parcours:"fr",showInter:{},info:{commercial:com}};save();render()}}
+
+/* Samenvatting */
+function recapText(){
+  const I=S.info||{};
+  let t="GESPREKSSAMENVATTING, SHOP MY INFLUENCE\n\nBedrijf: "+(I.entreprise||"")+"\nContactpersoon: "+(I.contact||"")+"\nAccountmanager: "+(I.commercial||"")+"\nDatum: "+new Date().toLocaleDateString("nl-NL")+"\nTraject: "+(S.parcours==="inter"?"buitenlands merk":"merk dat al in Frankrijk verkoopt")+"\n";
+  LEVELS.forEach(l=>{t+="\n"+l.n+". "+l.title.toUpperCase()+"\n";l.cards.forEach(c=>{
+    const s=S.sel[c.id],n=(S.notes[c.id]||"").trim();
+    if(s===undefined&&!n)return;
+    t+="- "+c.tag+" "+c.q+"\n  Antwoord: "+(s!==undefined?c.answers[s].l:"niet besproken")+(n?"\n  Notities: "+n:"")+"\n";
+  })});
+  return t;
+}
+function summary(){
+  const rows=ALL.map(c=>{const s=S.sel[c.id],n=(S.notes[c.id]||"").trim();
+    return `<tr><td>${c.tag} · ${c.q}</td><td>${s!==undefined?`<b>${c.answers[s].l.startsWith("“")?c.answers[s].l:"“"+c.answers[s].l+"”"}</b>`:`<span class="empty">Niet besproken</span>`}${n?`<div class="note" style="margin-top:4px">${esc(n)}</div>`:""}</td></tr>`}).join("");
+  return `<div class="qcard"><span class="phase">Einde van het gesprek</span><h2>📋 Samenvatting van het gesprek</h2>
+   <p class="obj">Stuur haar naar het salesteam, en neem haar over in HubSpot en in de samenvatting die je dezelfde dag naar de prospect stuurt, met de ${S.parcours==="inter"?"deck Inter":"algemene deck"}.</p>
+   <div class="calc" style="margin-bottom:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px">
+    ${[["entreprise","Bedrijf van de prospect"],["contact","Contactpersoon (naam, functie)"],["commercial","Accountmanager Shop My Influence"]].map(([k,l])=>`<div><label>${l}</label><input value="${esc((S.info||{})[k]||"")}" oninput="info('${k}',this.value)"></div>`).join("")}
+   </div>
+   <div class="tscroll"><table class="sum">${rows}</table></div>
+   <div class="nav"><button class="ghost" onclick="go(${N-1})">← Laatste vraag</button>
+   <span style="display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" id="cpy" onclick="copyRecap()">Samenvatting kopiëren</button>
+   <button class="ghost" onclick="sendRecap()">✉ Tekst naar het team</button>
+   <button class="ghost" onclick="downloadPDF()">⬇ Pdf downloaden</button>
+   <button class="big" onclick="sendPDF()">📎 Samenvatting als pdf versturen</button></span></div>
+   <div id="pdfmsg"></div>
+   <p class="src" style="margin-top:12px">“Samenvatting als pdf versturen” maakt de pdf aan en voegt hem toe aan een nieuwe e-mail: je hoeft alleen nog het adres van de ontvanger in te vullen. “Tekst naar het team” stuurt de samenvatting als tekst naar ${EQUIPE_EMAIL}.</p></div>`;
+}
+function info(k,v){S.info=S.info||{};S.info[k]=v;save()}
+function sendRecap(){
+  const I=S.info||{};
+  let body=recapText();
+  // Sommige e-mailprogramma's beperken de lengte van een e-maillink: de samenvatting wordt ook gekopieerd.
+  try{navigator.clipboard&&navigator.clipboard.writeText(body)}catch(e){}
+  if(body.length>1800)body=body.slice(0,1700)+"\n\n[Samenvatting ingekort door het e-mailprogramma: de volledige versie is gekopieerd, plak die hier.]";
+  const subject="Gesprekssamenvatting: "+(I.entreprise||"prospect")+(I.commercial?" ("+I.commercial+")":"");
+  window.location.href="mailto:"+EQUIPE_EMAIL+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+}
+function copyRecap(){
+  const t=recapText(),b=document.getElementById("cpy");
+  const ok=()=>{b.textContent="Samenvatting gekopieerd ✓";setTimeout(()=>b.textContent="Samenvatting kopiëren",2000)};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>fallback(t,ok));else fallback(t,ok);
+}
+function fallback(t,ok){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");ok()}catch(e){}a.remove()}
+
+
+/* =========================================================
+   SAMENVATTING ALS PDF
+   ========================================================= */
+const C={noir:[13,20,44],indigo:[123,89,245],carotte:[255,113,49],gris:[95,99,120],texte:[30,34,52]};
+const lbl=l=>l.replace(/^“\s*|\s*”$/g,"");
+function pdfName(){const I=S.info||{};const e=(I.entreprise||"prospect").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9 _.-]/g,"").trim()||"prospect";const d=new Date();return `Gesprekssamenvatting ${e} ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.pdf`}
+function buildPDF(){
+  if(!window.jspdf)throw new Error("nolib");
+  const {jsPDF}=window.jspdf, d=new jsPDF({unit:"mm",format:"a4"});
+  const W=210,M=18,TW=W-2*M,B=280; let y=0;
+  const I=S.info||{};
+  const page=()=>{d.addPage();y=20};
+  const need=h=>{if(y+h>B)page()};
+  const para=(t,size,style,col,indent=0,gap=1.6)=>{d.setFont("helvetica",style);d.setFontSize(size);d.setTextColor(...col);
+    const lines=d.splitTextToSize(t,TW-indent);const lh=size*0.42;
+    lines.forEach(l=>{need(lh);d.text(l,M+indent,y+lh*0.8);y+=lh});y+=gap};
+  // Koptekst
+  d.setFillColor(...C.noir);d.rect(0,0,W,40,"F");
+  d.setFillColor(...C.carotte);d.rect(0,40,W,1.4,"F");
+  d.setTextColor(207,194,247);d.setFont("helvetica","bold");d.setFontSize(9);d.text("SHOP MY INFLUENCE",M,14);
+  d.setTextColor(255,255,255);d.setFontSize(22);d.text("Gesprekssamenvatting",M,26);
+  d.setFont("helvetica","normal");d.setFontSize(10);d.setTextColor(185,179,214);
+  d.text((I.entreprise||"Prospect")+"  ·  "+new Date().toLocaleDateString("nl-NL"),M,34);
+  y=50;
+  // Gegevens
+  const infos=[["Bedrijf",I.entreprise],["Contactpersoon",I.contact],["Accountmanager",I.commercial],["Traject",S.parcours==="inter"?"Buitenlands merk dat zich in Frankrijk vestigt":"Merk dat al in Frankrijk verkoopt"]];
+  d.setFillColor(244,241,255);d.roundedRect(M,y,TW,30,3,3,"F");
+  infos.forEach((r,i)=>{const x=M+6+(i%2)*(TW/2),yy=y+9+Math.floor(i/2)*12;
+    d.setFont("helvetica","bold");d.setFontSize(8);d.setTextColor(...C.indigo);d.text(r[0].toUpperCase(),x,yy);
+    d.setFont("helvetica","normal");d.setFontSize(10.5);d.setTextColor(...C.texte);d.text(d.splitTextToSize(r[1]||"Niet ingevuld",TW/2-10)[0],x,yy+5.5)});
+  y+=40;
+  // Vragen
+  const off=[];
+  LEVELS.forEach(l=>{
+    const items=l.cards.filter(c=>S.sel[c.id]!==undefined||(S.notes[c.id]||"").trim());
+    l.cards.filter(c=>!items.includes(c)).forEach(c=>off.push(c.tag));
+    if(!items.length)return;
+    need(16);
+    d.setFont("helvetica","bold");d.setFontSize(10);d.setTextColor(...C.indigo);d.text(("Fase "+l.n+" · "+l.title).toUpperCase(),M,y+4);
+    d.setDrawColor(...C.indigo);d.setLineWidth(.3);d.line(M,y+6.5,W-M,y+6.5);y+=11;
+    items.forEach(c=>{
+      const s=S.sel[c.id],n=(S.notes[c.id]||"").trim();
+      need(14);
+      para(c.tag+"  "+c.q,10.5,"bold",C.texte,0,1);
+      para("Antwoord van de prospect: "+(s!==undefined?lbl(c.answers[s].l):"niet ingevuld"),10,"normal",C.texte,4,n?0.8:3.5);
+      if(n)para("Notities: "+n,10,"italic",C.gris,4,3.5);
+    });
+    y+=2;
+  });
+  if(off.length){need(12);para("Niet besproken vragen: "+off.join(", "),9,"normal",C.gris,0,2)}
+  // Voettekst
+  const P=d.getNumberOfPages();
+  for(let i=1;i<=P;i++){d.setPage(i);d.setFont("helvetica","normal");d.setFontSize(8);d.setTextColor(...C.gris);
+    d.text("Shop My Influence  ·  Gesprekssamenvatting",M,290);d.text(i+" / "+P,W-M,290,{align:"right"})}
+  return d.output("blob");
+}
+function pdfMsg(t,ok){const m=document.getElementById("pdfmsg");if(m)m.innerHTML=`<div class="fb ${ok?"ok":"ko"}" style="margin-top:12px">${t}</div>`}
+function saveBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+function downloadPDF(){try{saveBlob(buildPDF(),pdfName());pdfMsg("Pdf gedownload ✓",true)}catch(e){pdfMsg("De pdf kan niet worden aangemaakt: controleer je internetverbinding en probeer het opnieuw.",false)}}
+async function sendPDF(){
+  const I=S.info||{};let blob;
+  try{blob=buildPDF()}catch(e){pdfMsg("De pdf kan niet worden aangemaakt: controleer je internetverbinding en probeer het opnieuw.",false);return}
+  const name=pdfName(),subject="Gesprekssamenvatting: "+(I.entreprise||"prospect");
+  const text="Goedendag,\n\nIn de bijlage vindt u de samenvatting van het gesprek"+(I.entreprise?" met "+I.entreprise:"")+".\n\nMet vriendelijke groet,\n"+(I.commercial||"");
+  const file=new File([blob],name,{type:"application/pdf"});
+  // 1. Native delen: de pdf wordt direct aan een nieuwe e-mail toegevoegd
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:subject,text});pdfMsg("Kies je e-mailprogramma: de pdf is al als bijlage toegevoegd ✓",true);return}
+    catch(e){if(e&&e.name==="AbortError")return}
+  }
+  // 2. Anders: pdf gedownload + vooraf ingevulde e-mail
+  saveBlob(blob,name);
+  setTimeout(()=>{window.location.href="mailto:?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(text)},400);
+  pdfMsg("Je browser kan het bestand niet automatisch toevoegen. De pdf “"+esc(name)+"” is zojuist gedownload: sleep hem naar de e-mail die is geopend.",true);
+}
+/* =========================================================
+   PANELEN
+   ========================================================= */
+function closeOv(id){document.getElementById(id).classList.remove("show")}
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)o.classList.remove("show")}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeOv("tools");closeOv("call")}});
+let toolIdx=0;
+function openTools(){renderTools();document.getElementById("tools").classList.add("show")}
+function renderTools(){
+  document.getElementById("ttabs").innerHTML=TOOLS.map((t,i)=>`<button class="${i===toolIdx?"on":""}" onclick="toolIdx=${i};renderTools()">${t.t}</button>`).join("");
+  document.getElementById("tbody").innerHTML=TOOLS[toolIdx].h;
+  if(TOOLS[toolIdx].t==="Commissieberekening")calc();
+}
+const eur=v=>v.toLocaleString("nl-NL",{style:"currency",currency:"EUR"});
+function calc(){
+  const p=parseFloat(document.getElementById("cp").value)||0,c=parseFloat(document.getElementById("cc").value)||0;
+  const t=p*c/100;
+  document.getElementById("r1").textContent=eur(t);
+  document.getElementById("r2").textContent=eur(t*.7);
+  document.getElementById("r3").textContent=eur(t*.3);
+  document.getElementById("cw").textContent=c<5?"⚠ Onder 5% is het erg moeilijk: stel een benchmark van de merken uit de sector voor.":"";
+}
+
+/* Zoeken */
+function openCall(){document.getElementById("call").classList.add("show");const q=document.getElementById("q");q.focus();doSearch()}
+const strip=h=>h.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+function hl(text,q){if(!q)return text;const n=norm(text),i=n.indexOf(q);if(i<0)return text;return text.slice(0,i)+"<mark>"+text.slice(i,i+q.length)+"</mark>"+text.slice(i+q.length)}
+function doSearch(){
+  const q=norm(document.getElementById("q").value.trim());
+  const out=[];
+  ALL.forEach((c,k)=>{
+    const hits=c.answers.filter(a=>!q||norm(a.l+" "+strip(a.r)).includes(q));
+    const cardHit=q&&norm(c.q+" "+c.obj+" "+strip(c.inter||"")+" "+strip(c.tip||"")).includes(q);
+    if(!q||hits.length||cardHit){
+      const list=(q&&!cardHit)?hits:c.answers;
+      out.push(`<div class="res"><span class="lab">Fase ${c.lv.n} · ${c.tag}</span> <button class="retry" style="margin:0 0 0 8px" onclick="closeOv('call');go(${k})">Naar de vraag →</button><h4>${c.q}</h4>${list.map(a=>`<div class="a"><b>${a.l.startsWith("“")?hl(a.l,q):"“"+hl(a.l,q)+"”"}</b>${a.r}</div>`).join("")}${c.inter&&(S.parcours==="inter"||cardHit)?`<div class="a"><b>🌍 Buitenlands merk</b>${c.inter}</div>`:""}</div>`);
+    }
+  });
+  document.getElementById("results").innerHTML=out.length?out.join(""):`<p class="src">Geen resultaten. Probeer een ander woord: “budget”, “bureau”, “creators”…</p>`;
+}
+render();
+</script>
+</body>
+</html>
